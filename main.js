@@ -2117,6 +2117,65 @@ function initStatsCounter() {
 // ============================================
 // 9. TYPEWRITER EFFECT FOR HERO SUBTITLE
 // ============================================
+// ============================================
+// 8. HERO DYNAMIC TYPING & ROTATING BADGE ANIMATION
+// ============================================
+function initHeroHeadlineMotion() {
+  const phraseEl = document.getElementById('hero-dynamic-phrase');
+  const badgeEl = document.getElementById('hero-rotating-badge');
+
+  if (phraseEl) {
+    const phrases = [
+      'fast web applications',
+      'interactive 3D experiences',
+      'practical AI solutions',
+      'smooth mobile apps',
+      'modern digital products'
+    ];
+    let pIdx = 0;
+    let cIdx = phrases[0].length;
+    let deleting = false;
+
+    function stepType() {
+      const current = phrases[pIdx];
+      if (!deleting) {
+        cIdx++;
+        phraseEl.textContent = current.slice(0, cIdx);
+        if (cIdx >= current.length) {
+          deleting = true;
+          setTimeout(stepType, 2000);
+          return;
+        }
+        setTimeout(stepType, 55);
+      } else {
+        cIdx--;
+        phraseEl.textContent = current.slice(0, Math.max(0, cIdx));
+        if (cIdx <= 0) {
+          deleting = false;
+          pIdx = (pIdx + 1) % phrases.length;
+          setTimeout(stepType, 280);
+          return;
+        }
+        setTimeout(stepType, 30);
+      }
+    }
+    setTimeout(() => { deleting = true; stepType(); }, 2200);
+  }
+
+  if (badgeEl) {
+    const badges = ['UNDER SCALE', 'BUILT FOR SPEED', 'WITH 3D & AI', 'ZERO BLOAT'];
+    let bIdx = 0;
+    setInterval(() => {
+      bIdx = (bIdx + 1) % badges.length;
+      badgeEl.classList.add('badge-switching');
+      setTimeout(() => {
+        badgeEl.textContent = badges[bIdx];
+        badgeEl.classList.remove('badge-switching');
+      }, 260);
+    }, 3200);
+  }
+}
+
 function initTypewriter() {
   const target = document.getElementById('typing-target');
   if (!target) return;
@@ -3018,6 +3077,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initModalHandlers();
   initStatsCounter();
   initTypewriter();
+  initHeroHeadlineMotion();
   initNavbarScroll();
   initFormHandlers();
   initMobileMenu();
