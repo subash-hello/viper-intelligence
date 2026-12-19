@@ -2201,16 +2201,23 @@ function initHeroHeadlineMotion() {
   }
 
   if (badgeEl) {
+    const textEl = badgeEl.querySelector('.hero-badge-text') || badgeEl;
     const badges = ['UNDER SCALE', 'BUILT FOR SPEED', 'WITH 3D & AI', 'ZERO BLOAT'];
     let bIdx = 0;
     setInterval(() => {
       bIdx = (bIdx + 1) % badges.length;
-      badgeEl.classList.add('badge-switching');
+      // Flip current phrase upward & out
+      textEl.classList.add('flip-out-up');
       setTimeout(() => {
-        badgeEl.textContent = badges[bIdx];
-        badgeEl.classList.remove('badge-switching');
-      }, 260);
-    }, 3200);
+        // Position next phrase below (upside-down entry) without transition
+        textEl.classList.remove('flip-out-up');
+        textEl.classList.add('flip-in-prep');
+        textEl.textContent = badges[bIdx];
+        // Force reflow then smoothly flip up into place
+        void textEl.offsetWidth;
+        textEl.classList.remove('flip-in-prep');
+      }, 320);
+    }, 3000);
   }
 }
 

@@ -8091,11 +8091,25 @@ p,
     heroShimmerSweep 4.8s linear infinite !important;
 }
 
+@keyframes heroBadgeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
 .hero-badge-animated {
   position: relative !important;
   overflow: hidden !important;
-  transition: opacity 0.28s ease, transform 0.28s ease !important;
-  animation: heroFadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+  perspective: 520px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  animation:
+    heroFadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both,
+    heroBadgeFloat 2.8s ease-in-out 1s infinite !important;
 }
 
 .hero-badge-animated::after {
@@ -8110,9 +8124,22 @@ p,
   pointer-events: none;
 }
 
-.hero-badge-animated.badge-switching {
-  opacity: 0 !important;
-  transform: translateY(-6px) scale(0.97) !important;
+.hero-badge-text {
+  display: inline-block;
+  transform-origin: center center;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  will-change: transform, opacity;
+}
+
+.hero-badge-text.flip-out-up {
+  transform: translateY(-115%) rotateX(75deg);
+  opacity: 0;
+}
+
+.hero-badge-text.flip-in-prep {
+  transition: none !important;
+  transform: translateY(115%) rotateX(-75deg);
+  opacity: 0;
 }
 
 .hero-subtitle-reveal {
