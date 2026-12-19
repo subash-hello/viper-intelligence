@@ -7834,21 +7834,50 @@ p,
     margin-bottom: 3px;
   }
 
-  /* Ensure floating pills NEVER obscure footer text or buttons on mobile */
+  /* Ensure floating pills collapse cleanly into 44x44 icon circles at <= 768px with zero text spillover */
   .floating-whatsapp-fab {
     bottom: 14px !important;
     left: 12px !important;
-    width: 44px !important;
-    height: 44px !important;
-    opacity: 0.92;
+    width: 46px !important;
+    height: 46px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    justify-content: center !important;
+    align-items: center !important;
+    overflow: hidden !important;
+    opacity: 0.94;
+  }
+
+  .floating-whatsapp-fab .whatsapp-fab-label {
+    display: none !important;
   }
 
   .reopen-bot-fab {
     bottom: 14px !important;
     right: 12px !important;
-    width: 44px !important;
-    height: 44px !important;
-    opacity: 0.92;
+    width: 46px !important;
+    height: 46px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    justify-content: center !important;
+    align-items: center !important;
+    overflow: hidden !important;
+    gap: 0 !important;
+    opacity: 0.94;
+  }
+
+  .reopen-bot-fab span:not(.pulse-green) {
+    display: none !important;
+  }
+
+  .reopen-bot-fab::after {
+    content: 'AI';
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #10b981;
+    margin-left: 4px;
+    letter-spacing: 0.5px;
   }
 
   .footer {
