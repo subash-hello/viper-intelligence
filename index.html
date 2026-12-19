@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="styles.css?v=5.5">
+  <link rel="stylesheet" href="styles.css?v=5.6">
 
   <!-- Universal Three.js Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1075,6 +1075,14 @@
   <div id="service-modal-backdrop" class="service-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="service-modal-card">
       <button id="modal-close-btn" class="modal-close-btn" aria-label="Close facility modal">&times;</button>
+
+      <!-- Visual Facility Preview Banner -->
+      <div class="modal-visual-banner">
+        <img id="modal-preview-img" src="assets/cafe.jpg" alt="Facility visual preview" class="modal-preview-img">
+        <div class="modal-banner-overlay"></div>
+        <span id="modal-example-tag" class="modal-example-tag">Live Example: Crafted Coffee &amp; Magic Moment Restro</span>
+      </div>
+
       <div class="modal-header-row">
         <div id="modal-icon-badge" class="modal-service-badge">&lt;/&gt;</div>
         <div>
@@ -1082,8 +1090,22 @@
           <h3 id="modal-title" class="modal-title">Web Development</h3>
         </div>
       </div>
+
       <div class="modal-body-content">
         <p id="modal-desc" class="modal-desc">Custom websites, SaaS dashboards, and fast web applications built with React, Next.js, and Node.js.</p>
+
+        <!-- Clear Understanding Strip: Best For + Delivery & Starting Price -->
+        <div class="modal-understanding-grid">
+          <div class="modal-info-tile">
+            <span class="modal-tile-label">BEST FOR</span>
+            <p id="modal-best-for">Startups, clinics, restaurants, and businesses needing a fast, custom website or web app.</p>
+          </div>
+          <div class="modal-info-tile">
+            <span class="modal-tile-label">TIMELINE &amp; BUDGET</span>
+            <p id="modal-timeline">1–3 Weeks &bull; Starting Rs 10,000</p>
+          </div>
+        </div>
+
         <div class="modal-features-box">
           <h4>What's Included</h4>
           <ul id="modal-features-list"></ul>
@@ -1093,6 +1115,7 @@
           <div id="modal-tech-pills" class="tech-pills"></div>
         </div>
       </div>
+
       <div class="modal-tabs-bar" aria-label="Switch facility">
         <button class="modal-tab-item active" data-service="0">Web Dev</button>
         <button class="modal-tab-item" data-service="1">3D Design</button>
@@ -1101,6 +1124,7 @@
         <button class="modal-tab-item" data-service="4">Branding &amp; UI</button>
         <button class="modal-tab-item" data-service="5">Marketing</button>
       </div>
+
       <div class="modal-footer-row">
         <a href="contact.html" class="btn-primary-orange btn-modal-cta" onclick="document.getElementById('service-modal-backdrop').classList.remove('active');" data-open-booking-modal>
           <span>Book This Facility on WhatsApp &rarr;</span>
@@ -1110,6 +1134,6 @@
   </div>
 
   <!-- Universal Script Setup -->
-  <script src="main.js?v=5.5"></script>
+  <script src="main.js?v=5.6"></script>
 </body>
 </html>

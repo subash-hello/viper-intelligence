@@ -1992,36 +1992,60 @@ function init3DCardParallaxEngine() {
 const SERVICES_MODAL_DATA = [
   {
     id: 0, title: 'Web Development', category: '01 / FULL-STACK WEB', icon: '</>',
-    desc: 'Custom websites, SaaS dashboards, and fast web applications built with React, Next.js, and Node.js. Clean code with full Git repository handover.',
-    features: ['✓ Responsive React & Next.js web applications', '✓ Custom REST APIs & database integration', '✓ Fast page loads & SEO-ready markup', '✓ 100% source code & Git handover'],
+    image: 'assets/cafe.jpg',
+    example: 'Live Work: Crafted Coffee & Magic Moment Digital Menu',
+    bestFor: 'Startups, clinics, restaurants, and businesses that want a fast, custom website or full-stack web portal with zero bloated templates.',
+    timeline: '1–3 Weeks • Starting Rs 10,000',
+    desc: 'Custom websites, online ordering portals, SaaS dashboards, and fast web apps built with React, Next.js, and Node.js — handed over with 100% full Git source code.',
+    features: ['✓ Responsive React & Next.js web applications', '✓ Custom backend APIs & admin dashboards', '✓ Fast page loads & SEO-ready structure', '✓ 100% source code & Git repo handover'],
     tech: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js']
   },
   {
     id: 1, title: '3D Design & WebGL', category: '02 / 3D STUDIO', icon: '3D',
-    desc: 'Interactive 3D web experiences, product showcases, and custom 3D brand assets built with Three.js and Blender to help your product stand out.',
-    features: ['✓ Interactive Three.js & WebGL hero scenes', '✓ 3D product modeling & lighting renders', '✓ Custom 3D brand icons & motion visuals', '✓ Mobile-optimized WebGL performance'],
+    image: 'assets/project6.jpg',
+    example: 'Live Work: Interactive 3D Hero Scenes & Product Models',
+    bestFor: 'Brands, real estate, and product launches looking to stand out with interactive 3D visuals that run smoothly right in the browser.',
+    timeline: '1–2 Weeks • Custom / Add-on Rs 8,000+',
+    desc: 'Interactive Three.js web experiences, 3D product showcases, and custom 3D brand assets built with Three.js and Blender — optimized for both desktop and mobile.',
+    features: ['✓ Interactive Three.js & WebGL hero scenes', '✓ Custom 3D product modeling & studio lighting', '✓ 3D brand icons & motion visual assets', '✓ Smooth mobile-friendly WebGL performance'],
     tech: ['Three.js', 'Blender', 'Spline', 'WebGL', 'GLSL']
   },
   {
     id: 2, title: 'AI Consultant', category: '03 / AI ADVISORY & SYSTEMS', icon: 'AI',
-    desc: 'Practical AI consulting and implementation — from custom RAG chatbots trained on your documents to automated business workflows and AI exam evaluators.',
-    features: ['✓ AI readiness audit & integration roadmap', '✓ Custom RAG chatbots & AI tutors', '✓ Workflow & customer-support automation', '✓ LLM API integration & prompt evaluation'],
+    image: 'assets/master_pte.png',
+    example: 'Live Work: Master PTE AI & Master IELTS AI Platforms',
+    bestFor: 'Institutes, SaaS founders, and businesses automating customer support, AI tutoring, exam grading, or internal document workflows.',
+    timeline: '2–4 Weeks • Custom / Add-on Rs 9,000+',
+    desc: 'Practical AI consulting and end-to-end implementation — from custom RAG chatbots trained on your documents to automated scoring engines and AI assistants.',
+    features: ['✓ Practical AI strategy & integration roadmap', '✓ Custom RAG chatbots & AI tutors on your data', '✓ Document & customer-support automation', '✓ LLM prompt tuning, guardrails & cost control'],
     tech: ['OpenAI / Gemini APIs', 'Python', 'LangChain', 'pgvector', 'FastAPI']
   },
   {
     id: 3, title: 'App Development', category: '04 / MOBILE APPS', icon: 'APP',
+    image: 'assets/project2.jpg',
+    example: 'Capability: Cross-Platform iOS & Android Mobile Suites',
+    bestFor: 'Growing businesses launching customer-facing iOS & Android apps with bookings, local payments, push alerts, and offline caching.',
+    timeline: '3–5 Weeks • Starting Rs 22,000',
     desc: 'Cross-platform iOS and Android mobile apps built with React Native and Flutter — smooth animations, offline support, and store-ready builds.',
-    features: ['✓ Single codebase for iOS & Android', '✓ Offline caching & push notifications', '✓ Secure authentication & local payments', '✓ App Store & Play Store submission support'],
+    features: ['✓ Single codebase for iOS & Android', '✓ Offline caching & push notifications', '✓ Secure auth & eSewa / Khalti / Stripe billing', '✓ App Store & Play Store submission support'],
     tech: ['React Native', 'Flutter', 'TypeScript', 'Firebase', 'REST APIs']
   },
   {
     id: 4, title: 'Branding & UI Design', category: '05 / DESIGN SYSTEMS', icon: 'UI',
+    image: 'assets/dental.jpg',
+    example: 'Live Work: Angel Family Dentistry & Studio Brand Kits',
+    bestFor: 'New ventures or rebrands that need a sharp visual identity, memorable logo, clickable Figma prototypes, and a consistent UI system.',
+    timeline: '1–2 Weeks • Starting Rs 10,000',
     desc: 'Thoughtful visual identity, logos, Figma prototypes, and reusable component libraries crafted so your brand feels cohesive across every screen.',
     features: ['✓ Logo, typography & color systems', '✓ Wireframes & interactive Figma prototypes', '✓ Accessible UI component libraries', '✓ Pitch decks & social brand kits'],
     tech: ['Figma', 'Illustrator', 'Photoshop', 'Framer', 'Design Tokens']
   },
   {
     id: 5, title: 'Digital Marketing & SEO', category: '06 / GROWTH', icon: 'SEO',
+    image: 'assets/master_ielts.jpg',
+    example: 'Capability: Technical SEO & Lead Generation Funnels',
+    bestFor: 'Local and global businesses wanting higher Google rankings, targeted ad campaigns, and steady WhatsApp & website inquiries.',
+    timeline: 'Monthly Retainer • Custom Growth Plan',
     desc: 'Honest, data-backed technical SEO, Google Ads, and social media campaigns focused on bringing real leads and measurable ROI.',
     features: ['✓ Technical SEO & Core Web Vitals tuning', '✓ Google Search & Meta ad campaigns', '✓ Landing page conversion optimization', '✓ Monthly analytics & lead tracking'],
     tech: ['Google Analytics 4', 'Search Console', 'Google Ads', 'Meta Ads']
@@ -2033,6 +2057,20 @@ function openServiceModal(serviceIdx) {
   if (!modalBackdrop) return;
 
   const data = SERVICES_MODAL_DATA[serviceIdx] || SERVICES_MODAL_DATA[0];
+
+  const imgEl = document.getElementById('modal-preview-img');
+  if (imgEl && data.image) {
+    imgEl.src = data.image;
+    imgEl.alt = `${data.title} preview`;
+  }
+  const exEl = document.getElementById('modal-example-tag');
+  if (exEl) exEl.textContent = data.example || '';
+
+  const bestForEl = document.getElementById('modal-best-for');
+  if (bestForEl) bestForEl.textContent = data.bestFor || '';
+
+  const timelineEl = document.getElementById('modal-timeline');
+  if (timelineEl) timelineEl.textContent = data.timeline || '';
 
   document.getElementById('modal-icon-badge').textContent = data.icon;
   document.getElementById('modal-category').textContent = data.category;
