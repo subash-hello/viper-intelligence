@@ -7883,14 +7883,20 @@ p,
    HUMAN-CRAFTED STUDIO REFINEMENT, 4-PROJECT 2x2 GRID & FACILITY MODAL POLISH
    ========================================================================== */
 
-/* Master PTE AI Live Screenshot Preview */
+/* Master PTE AI & Magic Moments Restro Live Screenshot Previews */
 .pte-bg {
   background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.04) 0%, rgba(6, 9, 19, 0.25) 60%, rgba(8, 12, 24, 0.9) 100%), url('assets/master_pte.png') !important;
   background-position: center top !important;
   background-size: cover !important;
 }
 
-/* Balanced 2x2 Project Showcase Grid on Desktop (4 Live Client Platforms) */
+.magic-moments-bg {
+  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.04) 0%, rgba(6, 9, 19, 0.28) 60%, rgba(8, 12, 24, 0.92) 100%), url('assets/magic_moments.png') !important;
+  background-position: center top !important;
+  background-size: cover !important;
+}
+
+/* Balanced 2x2 + Wide Featured 5th Card Project Showcase Grid on Desktop */
 @media (min-width: 860px) {
   .recent-projects-grid-4 {
     display: grid !important;
@@ -7900,6 +7906,18 @@ p,
 
   .recent-projects-grid-4 .project-img-preview {
     height: 290px !important;
+  }
+
+  .recent-projects-grid-4 .project-showcase-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+    display: grid !important;
+    grid-template-columns: 1.15fr 1fr !important;
+    align-items: stretch !important;
+  }
+
+  .recent-projects-grid-4 .project-showcase-card:last-child:nth-child(odd) .project-img-preview {
+    height: 100% !important;
+    min-height: 300px !important;
   }
 }
 

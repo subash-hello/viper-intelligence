@@ -346,19 +346,19 @@ function drawPanelBase(ctx, badgeText, accentColor, secondaryColor) {
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, 1024, 1024);
 
-  // Subtle architectural frame (clean, minimal, high-contrast)
-  const pad = 42, w = 1024 - pad * 2, h = 1024 - pad * 2;
+  // Subtle architectural curved frame matching physical rounded cube corners
+  const pad = 34, w = 1024 - pad * 2, h = 1024 - pad * 2;
   ctx.strokeStyle = accentColor;
   ctx.lineWidth = 6;
   ctx.beginPath();
-  ctx.roundRect(pad, pad, w, h, 44);
+  ctx.roundRect(pad, pad, w, h, 108);
   ctx.stroke();
 
-  // Subtle inner hairline border
+  // Subtle inner hairline curved border
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.roundRect(pad + 20, pad + 20, w - 40, h - 40, 30);
+  ctx.roundRect(pad + 20, pad + 20, w - 40, h - 40, 88);
   ctx.stroke();
 
   // Top label pill
@@ -758,7 +758,52 @@ function init3DTechCubeEngine() {
     }
   ];
 
-  const panelGeo = new THREE.BoxGeometry(2.18, 2.18, 0.05);
+  // Helper: Smooth Rounded Rectangle Shape for Tactile Curved Cube Panels
+  function createRoundedRectShape(w, h, r) {
+    const shape = new THREE.Shape();
+    const x = -w / 2, y = -h / 2;
+    shape.moveTo(x + r, y);
+    shape.lineTo(x + w - r, y);
+    shape.quadraticCurveTo(x + w, y, x + w, y + r);
+    shape.lineTo(x + w, y + h - r);
+    shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    shape.lineTo(x + r, y + h);
+    shape.quadraticCurveTo(x, y + h, x, y + h - r);
+    shape.lineTo(x, y + r);
+    shape.quadraticCurveTo(x, y, x + r, y);
+    return shape;
+  }
+
+  const panelSize = 2.16;
+  const cornerRadius = 0.24;
+  const roundedShape = createRoundedRectShape(panelSize, panelSize, cornerRadius);
+
+  // Curved Beveled 3D Backing Body
+  const bevelBodyGeo = new THREE.ExtrudeGeometry(roundedShape, {
+    depth: 0.04,
+    bevelEnabled: true,
+    bevelThickness: 0.036,
+    bevelSize: 0.036,
+    bevelSegments: 5,
+    curveSegments: 18
+  });
+  bevelBodyGeo.center();
+
+  // Matching Curved Front Display Surface with Clean [0..1] UVs
+  const frontFaceGeo = new THREE.ShapeGeometry(roundedShape, 18);
+  const posAttr = frontFaceGeo.attributes.position;
+  const uvs = new Float32Array(posAttr.count * 2);
+  for (let i = 0; i < posAttr.count; i++) {
+    uvs[i * 2] = (posAttr.getX(i) + panelSize / 2) / panelSize;
+    uvs[i * 2 + 1] = (posAttr.getY(i) + panelSize / 2) / panelSize;
+  }
+  frontFaceGeo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+
+  // Smooth Curved Rim LineLoop Geometry
+  const rimPts2D = roundedShape.getSpacedPoints(80);
+  const rimPts3D = rimPts2D.map(p => new THREE.Vector3(p.x, p.y, 0.059));
+  const curvedRimGeo = new THREE.BufferGeometry().setFromPoints(rimPts3D);
+
   const interactivePanels = [];
 
   panelConfigs.forEach(cfg => {
@@ -769,39 +814,42 @@ function init3DTechCubeEngine() {
     cfg.texture.magFilter = THREE.LinearFilter;
     cfg.texture.needsUpdate = true;
 
-    // Dark sleek titanium for sides & back
-    const sideMat = new THREE.MeshStandardMaterial({
-      color: 0x060e1b,
-      metalness: 0.95,
-      roughness: 0.2
-    });
+    const panelAssembly = new THREE.Group();
+    panelAssembly.position.set(cfg.pos[0], cfg.pos[1], cfg.pos[2]);
+    panelAssembly.rotation.set(cfg.rot[0], cfg.rot[1], cfg.rot[2]);
 
-    // Self-Illuminating Front Face: Always crisp & high-contrast
+    // Sleek dark titanium curved beveled chassis
+    const bodyMat = new THREE.MeshStandardMaterial({
+      color: 0x091326,
+      metalness: 0.88,
+      roughness: 0.22
+    });
+    const bodyMesh = new THREE.Mesh(bevelBodyGeo, bodyMat);
+    bodyMesh.userData = { serviceIdx: cfg.serviceIdx, faceName: cfg.name };
+    panelAssembly.add(bodyMesh);
+
+    // Self-Illuminating Curved Front Display Face
     const frontFaceMat = new THREE.MeshBasicMaterial({
       map: cfg.texture,
       transparent: true,
       opacity: 0.99
     });
+    const frontMesh = new THREE.Mesh(frontFaceGeo, frontFaceMat);
+    frontMesh.position.z = 0.058;
+    frontMesh.userData = { serviceIdx: cfg.serviceIdx, faceName: cfg.name };
+    panelAssembly.add(frontMesh);
 
-    const materials = [sideMat, sideMat, sideMat, sideMat, frontFaceMat, sideMat];
-    const panelMesh = new THREE.Mesh(panelGeo, materials);
-    panelMesh.userData = { serviceIdx: cfg.serviceIdx, faceName: cfg.name };
-
-    panelMesh.position.set(cfg.pos[0], cfg.pos[1], cfg.pos[2]);
-    panelMesh.rotation.set(cfg.rot[0], cfg.rot[1], cfg.rot[2]);
-
-    // Outer Precision Chamfer Bezel Wireframe
-    const edgesGeo = new THREE.EdgesGeometry(panelGeo);
-    const edgesMat = new THREE.LineBasicMaterial({
+    // Glowing Smooth Curved Accent Rim
+    const rimMat = new THREE.LineBasicMaterial({
       color: cfg.edgeColor,
       transparent: true,
-      opacity: 0.72
+      opacity: 0.78
     });
-    const edgesMesh = new THREE.LineSegments(edgesGeo, edgesMat);
-    panelMesh.add(edgesMesh);
+    const rimLoop = new THREE.LineLoop(curvedRimGeo, rimMat);
+    panelAssembly.add(rimLoop);
 
-    interactivePanels.push(panelMesh);
-    cubeGroup.add(panelMesh);
+    interactivePanels.push(frontMesh, bodyMesh);
+    cubeGroup.add(panelAssembly);
   });
 
   // Central Glowing Quantum Plasma Core
@@ -1560,9 +1608,9 @@ function getBotAIResponse(query) {
       text: "We provide Web Development, App Development, 3D Design & WebGL, AI Consulting, Branding & UI Design, and Digital Marketing.",
       eyeState: 'smart'
     };
-  } else if (q.includes('project') || q.includes('ielts') || q.includes('pte') || q.includes('cafe') || q.includes('dental') || q.includes('work')) {
+  } else if (q.includes('project') || q.includes('ielts') || q.includes('pte') || q.includes('magic') || q.includes('menu') || q.includes('cafe') || q.includes('dental') || q.includes('work')) {
     return {
-      text: "Check out our live client platforms: Master PTE AI (pte-self.vercel.app), Master IELTS AI (masterieltsai.com), Specialty Coffee Cafe, and Angel Family Dentistry!",
+      text: "Check out our 5 live client platforms: Master PTE AI (pte-self.vercel.app), Master IELTS AI (masterieltsai.com), Magic Moment Restaurant digital menu (magicmomentsrestro.netlify.app), Crafted Coffee & Cafe, and Angel Family Dentistry!",
       eyeState: 'star'
     };
   } else if (q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('namaste')) {
