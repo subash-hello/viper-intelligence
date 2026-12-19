@@ -7879,5 +7879,109 @@ p,
   }
 }
 
+/* ==========================================================================
+   HUMAN-CRAFTED STUDIO REFINEMENT, 4-PROJECT 2x2 GRID & FACILITY MODAL POLISH
+   ========================================================================== */
+
+/* Master PTE AI Live Screenshot Preview */
+.pte-bg {
+  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.04) 0%, rgba(6, 9, 19, 0.25) 60%, rgba(8, 12, 24, 0.9) 100%), url('assets/master_pte.png') !important;
+  background-position: center top !important;
+  background-size: cover !important;
+}
+
+/* Balanced 2x2 Project Showcase Grid on Desktop (4 Live Client Platforms) */
+@media (min-width: 860px) {
+  .recent-projects-grid-4 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+  }
+
+  .recent-projects-grid-4 .project-img-preview {
+    height: 290px !important;
+  }
+}
+
+/* Restrained, Tactile Studio Elevation (Less AI-Template Neon Clutter) */
+.service-card:hover,
+.project-showcase-card:hover,
+.pricing-card:hover,
+.team-card:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(255, 107, 0, 0.45) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 42px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Crisp Editorial Rhythm & Spacing */
+.section-header {
+  margin-bottom: 32px !important;
+}
+
+.view-more-cta-wrap {
+  margin-top: 36px !important;
+  gap: 14px !important;
+}
+
+.info-item .info-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  flex-shrink: 0 !important;
+}
+
+.footer-contact-pills {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+}
+
+/* Service / Cube Facility Modal Badge & Mobile Polish */
+.modal-service-badge {
+  font-family: var(--font-mono) !important;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+  color: var(--primary-orange) !important;
+  letter-spacing: 0.5px !important;
+}
+
+.service-modal-card {
+  border: 1px solid rgba(56, 189, 248, 0.28) !important;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), 0 0 36px rgba(56, 189, 248, 0.12) !important;
+}
+
+@media (max-width: 640px) {
+  .service-modal-card {
+    padding: 22px 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .modal-header-row {
+    gap: 12px !important;
+    padding-right: 36px !important;
+  }
+
+  .modal-title {
+    font-size: 1.35rem !important;
+  }
+
+  .modal-footer-row {
+    justify-content: stretch !important;
+  }
+
+  .modal-footer-row .btn-modal-cta {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+
+
 
 

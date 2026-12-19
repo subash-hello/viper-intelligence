@@ -20,9 +20,9 @@ function initSitePreloaderEngine() {
 
   let progress = 0;
   const statusMessages = [
-    { at: 15, msg: "INITIALIZING VIPER CORE SYSTEM..." },
-    { at: 50, msg: "CONNECTING CLOUD ARCHITECTURE..." },
-    { at: 85, msg: "SYSTEM READY." }
+    { at: 15, msg: "LOADING VIPER STUDIO..." },
+    { at: 50, msg: "INITIALIZING 3D CUBE ENGINE..." },
+    { at: 85, msg: "READY." }
   ];
 
   const startTime = performance.now();
@@ -66,33 +66,33 @@ const ROBOT_GUIDE_SPEECH = [
   },
   {
     range: [0.20, 0.45],
-    message: "💡 We build high-speed web apps, native mobile applications, & cloud infrastructure tailored for growth.",
+    message: "We build fast web apps, mobile apps, interactive 3D designs, and practical AI solutions tailored for your business.",
     eyeState: 'smart'
   },
   {
     range: [0.45, 0.70],
-    message: "🚀 Check out our live client platforms: Master IELTS AI, Specialty Coffee Cafe, & Angel Family Dentistry!",
+    message: "Check out our live client platforms: Master PTE AI, Master IELTS AI, Crafted Coffee & Cafe, and Angel Family Dentistry.",
     eyeState: 'star'
   },
   {
     range: [0.70, 0.88],
-    message: "⚡ Need Web Dev, Mobile App, or Branding? Click any service card to inspect full capabilities!",
+    message: "Need Web Dev, 3D Design, AI Consulting, or a Mobile App? Click any side of the 3D cube or service card to see full details.",
     eyeState: 'love'
   },
   {
     range: [0.88, 1.0],
-    message: "📩 Ready to elevate your business online? Fill out our contact inquiry form below for direct WhatsApp response from Subash!",
+    message: "Ready to start your project? Message Subash directly on WhatsApp or email info@viperintelligence.com.np.",
     eyeState: 'happy'
   }
 ];
 
 const TOPIC_VOICE_RESPONSES = {
   services: {
-    message: "⚡ We offer custom web development, native iOS & Android app development, cloud hosting, and branding design systems! Click any card to explore!",
+    message: "We offer Web Development, 3D Design, AI Consulting, App Development, Branding & UI Design, and Digital Marketing.",
     eyeState: 'smart'
   },
   projects: {
-    message: "🚀 Explore our live production deliverables: Master IELTS AI, Specialty Coffee Cafe, and Angel Family Dentistry! Click visit project to open live sites!",
+    message: "Explore our live deliverables: Master PTE AI, Master IELTS AI, Crafted Coffee & Cafe, and Angel Family Dentistry.",
     eyeState: 'star'
   },
   pricing: {
@@ -334,655 +334,311 @@ function initMatrixGridCanvas() {
 }
 
 // ============================================
-// 2. 6-SIDED HOLOGRAPHIC SERVICE MATRIX CUBE (3D ENGINE - CRISP HD TYPOGRAPHY)
+// 2. 6-SIDED INTERACTIVE SERVICE CUBE (HIGH-LEGIBILITY TYPOGRAPHY & CLICKABLE FACES)
 // ============================================
 
-// Base Panel Renderer for 1024x1024 Glass Display Tiles (Razor-Sharp Contrast)
-function drawPanelBase(ctx, titleBadge, primaryColor, secondaryColor) {
-  // 1. Deep Obsidian Sapphire Glass Background with Radial Vignette
-  const bgGrad = ctx.createRadialGradient(512, 512, 60, 512, 512, 620);
-  bgGrad.addColorStop(0, '#040a14');
-  bgGrad.addColorStop(0.65, '#02060d');
-  bgGrad.addColorStop(1, '#010308');
+function drawPanelBase(ctx, badgeText, accentColor, secondaryColor) {
+  // Deep solid navy card surface for maximum text legibility
+  const bgGrad = ctx.createRadialGradient(512, 460, 80, 512, 512, 680);
+  bgGrad.addColorStop(0, '#0f1b33');
+  bgGrad.addColorStop(0.65, '#091122');
+  bgGrad.addColorStop(1, '#050a14');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, 1024, 1024);
 
-  // 2. Micro Cyber Grid (Subtle high-tech backdrop without text interference)
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.04)';
-  ctx.lineWidth = 1;
-  const gridSize = 48;
-  for (let x = gridSize; x < 1024; x += gridSize) {
-    ctx.beginPath();
-    ctx.moveTo(x, 40);
-    ctx.lineTo(x, 984);
-    ctx.stroke();
-  }
-  for (let y = gridSize; y < 1024; y += gridSize) {
-    ctx.beginPath();
-    ctx.moveTo(40, y);
-    ctx.lineTo(984, y);
-    ctx.stroke();
-  }
-
-  // 3. Outer 45-Degree Chamfered Glass Bezel
-  const pad = 36, w = 1024 - pad * 2, h = 1024 - pad * 2, cut = 64;
+  // Subtle architectural frame (clean, minimal, high-contrast)
+  const pad = 42, w = 1024 - pad * 2, h = 1024 - pad * 2;
+  ctx.strokeStyle = accentColor;
+  ctx.lineWidth = 6;
   ctx.beginPath();
-  ctx.moveTo(pad + cut, pad);
-  ctx.lineTo(pad + w - cut, pad);
-  ctx.lineTo(pad + w, pad + cut);
-  ctx.lineTo(pad + w, pad + h - cut);
-  ctx.lineTo(pad + w - cut, pad + h);
-  ctx.lineTo(pad + cut, pad + h);
-  ctx.lineTo(pad, pad + h - cut);
-  ctx.lineTo(pad, pad + cut);
-  ctx.closePath();
-
-  const borderGrad = ctx.createLinearGradient(pad, pad, pad + w, pad + h);
-  borderGrad.addColorStop(0, primaryColor);
-  borderGrad.addColorStop(0.5, '#ffffff');
-  borderGrad.addColorStop(1, secondaryColor);
-
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = borderGrad;
-  ctx.shadowColor = primaryColor;
-  ctx.shadowBlur = 14;
-  ctx.stroke();
-  ctx.shadowBlur = 0;
-
-  // 4. Inner Hairline Accent Frame
-  ctx.beginPath();
-  const iPad = pad + 16, iW = w - 32, iH = h - 32, iCut = cut - 10;
-  ctx.moveTo(iPad + iCut, iPad);
-  ctx.lineTo(iPad + iW - iCut, iPad);
-  ctx.lineTo(iPad + iW, iPad + iCut);
-  ctx.lineTo(iPad + iW, iPad + iH - iCut);
-  ctx.lineTo(iPad + iW - iCut, iPad + iH);
-  ctx.lineTo(iPad + iCut, iPad + iH);
-  ctx.lineTo(iPad, iPad + iH - iCut);
-  ctx.lineTo(iPad, iPad + iCut);
-  ctx.closePath();
-  ctx.lineWidth = 1.2;
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+  ctx.roundRect(pad, pad, w, h, 44);
   ctx.stroke();
 
-  // 5. Corner L-Brackets & Solder Vias
-  const cArm = 32;
-  const corners = [
-    { x: pad + 40, y: pad + 40, dx: 1, dy: 1 },
-    { x: pad + w - 40, y: pad + 40, dx: -1, dy: 1 },
-    { x: pad + 40, y: pad + h - 40, dx: 1, dy: -1 },
-    { x: pad + w - 40, y: pad + h - 40, dx: -1, dy: -1 }
-  ];
-  corners.forEach(c => {
-    ctx.beginPath();
-    ctx.moveTo(c.x, c.y + c.dy * cArm);
-    ctx.lineTo(c.x, c.y);
-    ctx.lineTo(c.x + c.dx * cArm, c.y);
+  // Subtle inner hairline border
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(pad + 20, pad + 20, w - 40, h - 40, 30);
+  ctx.stroke();
+
+  // Top label pill
+  if (badgeText) {
+    ctx.font = '700 28px "JetBrains Mono", monospace';
+    const textW = ctx.measureText(badgeText).width;
+    const pillW = textW + 64;
+    const pillX = 512 - pillW / 2;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.strokeStyle = accentColor;
     ctx.lineWidth = 2.5;
-    ctx.strokeStyle = secondaryColor;
-    ctx.shadowColor = secondaryColor;
-    ctx.shadowBlur = 8;
-    ctx.stroke();
-    ctx.shadowBlur = 0;
-
-    // Micro Solder Via
     ctx.beginPath();
-    ctx.arc(c.x + c.dx * 10, c.y + c.dy * 10, 3, 0, Math.PI * 2);
-    ctx.fillStyle = '#ffffff';
+    ctx.roundRect(pillX, 92, pillW, 54, 27);
     ctx.fill();
-  });
+    ctx.stroke();
 
-  // 6. Top Service Telemetry Badge
-  if (titleBadge) {
-    ctx.font = '700 16px "JetBrains Mono", monospace';
-    ctx.fillStyle = primaryColor;
+    ctx.fillStyle = accentColor;
     ctx.textAlign = 'center';
-    ctx.fillText(titleBadge, 512, pad + 44);
+    ctx.textBaseline = 'middle';
+    ctx.fillText(badgeText, 512, 119);
   }
+
+  // Bottom clickable CTA pill
+  const ctaText = 'CLICK TO VIEW FACILITY  →';
+  ctx.font = '700 26px "JetBrains Mono", monospace';
+  const ctaW = ctx.measureText(ctaText).width + 76;
+  const ctaX = 512 - ctaW / 2;
+  ctx.fillStyle = accentColor;
+  ctx.beginPath();
+  ctx.roundRect(ctaX, 858, ctaW, 64, 32);
+  ctx.fill();
+
+  ctx.fillStyle = '#040812';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(ctaText, 512, 890);
+  ctx.textBaseline = 'alphabetic';
 }
 
-// Dual-Pass Razor Sharp Title Renderer (Crisp White Core + Ambient Backdrop Glow)
-function drawCrispTitle(ctx, line1, line2, y1, y2, glowColor) {
-  ctx.font = '900 52px Orbitron, Outfit, -apple-system, sans-serif';
+function drawCrispTitle(ctx, line1, line2, y1, y2) {
+  ctx.font = '900 84px "Outfit", "Inter", -apple-system, BlinkMacSystemFont, sans-serif';
   ctx.textAlign = 'center';
-  ctx.letterSpacing = '3px';
-
-  // Pass 1: Subtle Backdrop Neon Glow
-  ctx.shadowColor = glowColor;
-  ctx.shadowBlur = 8;
-  ctx.fillStyle = glowColor;
-  ctx.fillText(line1, 512, y1);
-  if (line2) ctx.fillText(line2, 512, y2);
-
-  // Pass 2: 100% Razor-Sharp White Core (Zero Blur Halo Overlap)
   ctx.shadowBlur = 0;
   ctx.fillStyle = '#ffffff';
   ctx.fillText(line1, 512, y1);
   if (line2) ctx.fillText(line2, 512, y2);
 }
 
-// High-Legibility Subtitle Renderer
 function drawCrispSubtext(ctx, line1, line2, y1, y2) {
-  ctx.font = '600 30px Outfit, Inter, -apple-system, sans-serif';
+  ctx.font = '600 38px "Inter", "Outfit", -apple-system, sans-serif';
   ctx.textAlign = 'center';
-  ctx.letterSpacing = '0.5px';
   ctx.shadowBlur = 0;
-  ctx.fillStyle = '#f1f5f9'; // Bright optical white/silver for instant readability
+  ctx.fillStyle = '#d8e1ec';
   ctx.fillText(line1, 512, y1);
   if (line2) ctx.fillText(line2, 512, y2);
 }
 
-// ----------------------------------------------------
-// FACE 0 (FRONT): VIPER BRAND IDENTITY
-// ----------------------------------------------------
-function createFrontBrandFaceTexture() {
+// FACE 0 (FRONT): WEB DEVELOPMENT
+function createWebDevFaceTexture() {
   const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 1024;
+  canvas.width = 1024; canvas.height = 1024;
   const ctx = canvas.getContext('2d');
 
-  drawPanelBase(ctx, '// VIPER ARCH-CORE // IDENTITY', '#10b981', '#00f0ff');
+  drawPanelBase(ctx, '01 / WEB ENGINEERING', '#38bdf8', '#10b981');
 
-  const cx = 512, cy = 370;
+  const cx = 512, cy = 295;
+  ctx.lineWidth = 16;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#38bdf8';
 
-  // Luminous Radial Aura
-  const aura = ctx.createRadialGradient(cx, cy, 10, cx, cy, 200);
-  aura.addColorStop(0, 'rgba(16, 185, 129, 0.40)');
-  aura.addColorStop(0.5, 'rgba(0, 240, 255, 0.18)');
-  aura.addColorStop(1, 'transparent');
-  ctx.fillStyle = aura;
   ctx.beginPath();
-  ctx.arc(cx, cy, 200, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.moveTo(cx - 75, cy - 60);
+  ctx.lineTo(cx - 140, cy);
+  ctx.lineTo(cx - 75, cy + 60);
+  ctx.stroke();
 
-  // Left Wing of 'V'
   ctx.beginPath();
-  ctx.moveTo(cx - 120, cy - 90);
-  ctx.lineTo(cx - 55, cy - 90);
-  ctx.lineTo(cx, cy + 105);
-  ctx.lineTo(cx - 26, cy + 105);
-  ctx.closePath();
-  const vLeftGrad = ctx.createLinearGradient(cx - 120, cy - 90, cx, cy + 105);
-  vLeftGrad.addColorStop(0, '#34d399');
-  vLeftGrad.addColorStop(0.6, '#10b981');
-  vLeftGrad.addColorStop(1, '#047857');
-  ctx.fillStyle = vLeftGrad;
-  ctx.shadowColor = '#10b981';
-  ctx.shadowBlur = 20;
-  ctx.fill();
-  ctx.shadowBlur = 0;
-
-  // Right Wing of 'V'
-  ctx.beginPath();
-  ctx.moveTo(cx + 120, cy - 90);
-  ctx.lineTo(cx + 55, cy - 90);
-  ctx.lineTo(cx, cy + 105);
-  ctx.lineTo(cx + 26, cy + 105);
-  ctx.closePath();
-  const vRightGrad = ctx.createLinearGradient(cx + 120, cy - 90, cx, cy + 105);
-  vRightGrad.addColorStop(0, '#00f0ff');
-  vRightGrad.addColorStop(0.6, '#0ea5e9');
-  vRightGrad.addColorStop(1, '#0369a1');
-  ctx.fillStyle = vRightGrad;
-  ctx.shadowColor = '#00f0ff';
-  ctx.shadowBlur = 20;
-  ctx.fill();
-  ctx.shadowBlur = 0;
-
-  // Center Diamond Crystal Shard
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - 140);
-  ctx.lineTo(cx + 30, cy - 50);
-  ctx.lineTo(cx, cy + 25);
-  ctx.lineTo(cx - 30, cy - 50);
-  ctx.closePath();
-  const shardGrad = ctx.createLinearGradient(cx, cy - 140, cx, cy + 25);
-  shardGrad.addColorStop(0, '#ffffff');
-  shardGrad.addColorStop(0.35, '#a5f3fc');
-  shardGrad.addColorStop(0.7, '#38bdf8');
-  shardGrad.addColorStop(1, '#00f0ff');
-  ctx.fillStyle = shardGrad;
-  ctx.shadowColor = '#ffffff';
-  ctx.shadowBlur = 18;
-  ctx.fill();
-  ctx.shadowBlur = 0;
-
-  // Central Shard Ridge Line
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - 140);
-  ctx.lineTo(cx, cy + 25);
-  ctx.lineWidth = 2;
+  ctx.moveTo(cx + 24, cy - 75);
+  ctx.lineTo(cx - 24, cy + 75);
   ctx.strokeStyle = '#ffffff';
   ctx.stroke();
 
-  // "VIPER" Typography - Dual Pass Razor Sharp
-  ctx.font = '900 84px Orbitron, Outfit, -apple-system, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.letterSpacing = '8px';
-  // Glow pass
-  ctx.shadowColor = '#00f0ff';
-  ctx.shadowBlur = 10;
-  ctx.fillStyle = '#00f0ff';
-  ctx.fillText('VIPER', 512, 620);
-  // Sharp core
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = '#ffffff';
-  ctx.fillText('VIPER', 512, 620);
-
-  // "INTELLIGENCE"
-  ctx.font = '800 28px Orbitron, "JetBrains Mono", sans-serif';
-  ctx.letterSpacing = '7px';
-  ctx.fillStyle = '#00f0ff';
-  ctx.fillText('INTELLIGENCE', 512, 672);
-
-  // Separator Line
-  const lineGrad = ctx.createLinearGradient(260, 715, 764, 715);
-  lineGrad.addColorStop(0, 'transparent');
-  lineGrad.addColorStop(0.5, '#10b981');
-  lineGrad.addColorStop(1, 'transparent');
-  ctx.lineWidth = 2.5;
-  ctx.strokeStyle = lineGrad;
   ctx.beginPath();
-  ctx.moveTo(260, 715);
-  ctx.lineTo(764, 715);
+  ctx.moveTo(cx + 75, cy - 60);
+  ctx.lineTo(cx + 140, cy);
+  ctx.lineTo(cx + 75, cy + 60);
+  ctx.strokeStyle = '#38bdf8';
   ctx.stroke();
 
-  // Subtitle Motto
-  ctx.font = '700 18px "JetBrains Mono", monospace';
-  ctx.fillStyle = '#f8fafc';
-  ctx.fillText('TURNING IDEAS INTO INTELLIGENT SOLUTIONS', 512, 765);
-
-  // Founders Tag
-  ctx.font = '600 14px "JetBrains Mono", monospace';
-  ctx.fillStyle = '#34d399';
-  ctx.fillText('FOUNDED BY SUBASH BHANDARI & ROHAN AACHARYA', 512, 820);
+  drawCrispTitle(ctx, 'WEB', 'DEVELOPMENT', 525, 620);
+  drawCrispSubtext(ctx, 'Fast websites, portals &', 'custom full-stack platforms.', 705, 758);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.needsUpdate = true;
   return texture;
 }
 
-// ----------------------------------------------------
-// FACE 1 (TOP): SOFTWARE DEVELOPMENT
-// ----------------------------------------------------
-function createSoftwareDevFaceTexture() {
+// FACE 1 (TOP): 3D DESIGN
+function create3DDesignFaceTexture() {
   const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 1024;
+  canvas.width = 1024; canvas.height = 1024;
   const ctx = canvas.getContext('2d');
 
-  drawPanelBase(ctx, '// CORE SERVICE • 01', '#00f0ff', '#10b981');
+  drawPanelBase(ctx, '02 / 3D STUDIO', '#ff6b00', '#38bdf8');
 
-  const cx = 512, cy = 330;
+  // Isometric wireframe cube icon
+  const cx = 512, cy = 295, r = 92;
+  ctx.lineWidth = 12;
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#ff6b00';
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - r);
+  ctx.lineTo(cx + r * 0.87, cy - r * 0.5);
+  ctx.lineTo(cx + r * 0.87, cy + r * 0.5);
+  ctx.lineTo(cx, cy + r);
+  ctx.lineTo(cx - r * 0.87, cy + r * 0.5);
+  ctx.lineTo(cx - r * 0.87, cy - r * 0.5);
+  ctx.closePath();
+  ctx.stroke();
 
-  // Glowing </> Code Icon
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(cx, cy + r);
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(cx + r * 0.87, cy - r * 0.5);
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(cx - r * 0.87, cy - r * 0.5);
+  ctx.stroke();
+
+  drawCrispTitle(ctx, '3D DESIGN', '& WEBGL', 525, 620);
+  drawCrispSubtext(ctx, 'Interactive 3D models,', 'product visuals & motion.', 705, 758);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+// FACE 2 (RIGHT): AI CONSULTANT
+function createAIConsultantFaceTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024; canvas.height = 1024;
+  const ctx = canvas.getContext('2d');
+
+  drawPanelBase(ctx, '03 / AI ADVISORY', '#10b981', '#38bdf8');
+
+  // Clean neural network nodes icon
+  const cx = 512, cy = 295;
+  const nodes = [
+    [cx - 95, cy - 55], [cx - 95, cy + 55],
+    [cx, cy - 80], [cx, cy], [cx, cy + 80],
+    [cx + 95, cy - 55], [cx + 95, cy + 55]
+  ];
+  const links = [
+    [0, 2], [0, 3], [1, 3], [1, 4],
+    [2, 5], [3, 5], [3, 6], [4, 6]
+  ];
+  ctx.strokeStyle = 'rgba(16, 185, 129, 0.75)';
+  ctx.lineWidth = 8;
+  links.forEach(([a, b]) => {
+    ctx.beginPath();
+    ctx.moveTo(nodes[a][0], nodes[a][1]);
+    ctx.lineTo(nodes[b][0], nodes[b][1]);
+    ctx.stroke();
+  });
+  nodes.forEach(([nx, ny], idx) => {
+    ctx.beginPath();
+    ctx.arc(nx, ny, idx === 3 ? 22 : 16, 0, Math.PI * 2);
+    ctx.fillStyle = idx === 3 ? '#ffffff' : '#10b981';
+    ctx.fill();
+  });
+
+  drawCrispTitle(ctx, 'AI', 'CONSULTANT', 525, 620);
+  drawCrispSubtext(ctx, 'AI strategy, custom chatbots', '& workflow automation.', 705, 758);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+// FACE 3 (LEFT): APP DEVELOPMENT
+function createAppDevFaceTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024; canvas.height = 1024;
+  const ctx = canvas.getContext('2d');
+
+  drawPanelBase(ctx, '04 / MOBILE APPS', '#38bdf8', '#a78bfa');
+
+  // Crisp smartphone frame icon
+  const cx = 512, cy = 295;
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 12;
+  ctx.beginPath();
+  ctx.roundRect(cx - 58, cy - 95, 116, 190, 24);
+  ctx.stroke();
+
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.roundRect(cx - 24, cy - 76, 48, 8, 4);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy + 70, 9, 0, Math.PI * 2);
+  ctx.fill();
+
+  drawCrispTitle(ctx, 'APP', 'DEVELOPMENT', 525, 620);
+  drawCrispSubtext(ctx, 'Smooth iOS & Android apps', 'built for daily reliability.', 705, 758);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+// FACE 4 (BACK): BRANDING & UI DESIGN
+function createBrandingFaceTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024; canvas.height = 1024;
+  const ctx = canvas.getContext('2d');
+
+  drawPanelBase(ctx, '05 / DESIGN SYSTEMS', '#a78bfa', '#38bdf8');
+
+  // Crisp pen nib / diamond design icon
+  const cx = 512, cy = 295;
+  ctx.strokeStyle = '#a78bfa';
+  ctx.lineWidth = 12;
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - 92);
+  ctx.lineTo(cx + 76, cy + 10);
+  ctx.lineTo(cx + 38, cy + 88);
+  ctx.lineTo(cx - 38, cy + 88);
+  ctx.lineTo(cx - 76, cy + 10);
+  ctx.closePath();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy + 8, 18, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+
+  drawCrispTitle(ctx, 'BRANDING', '& UI DESIGN', 525, 620);
+  drawCrispSubtext(ctx, 'Visual identity, logos &', 'clean interface systems.', 705, 758);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+// FACE 5 (BOTTOM): DIGITAL MARKETING
+function createMarketingFaceTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024; canvas.height = 1024;
+  const ctx = canvas.getContext('2d');
+
+  drawPanelBase(ctx, '06 / GROWTH', '#ff6b00', '#10b981');
+
+  // Clean ascending trend arrow icon
+  const cx = 512, cy = 295;
+  ctx.strokeStyle = '#ff6b00';
   ctx.lineWidth = 14;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  ctx.strokeStyle = '#00f0ff';
-  ctx.shadowColor = '#00f0ff';
-  ctx.shadowBlur = 18;
-
-  // Left Bracket <
   ctx.beginPath();
-  ctx.moveTo(cx - 75, cy - 65);
-  ctx.lineTo(cx - 140, cy);
-  ctx.lineTo(cx - 75, cy + 65);
+  ctx.moveTo(cx - 105, cy + 65);
+  ctx.lineTo(cx - 30, cy - 5);
+  ctx.lineTo(cx + 22, cy + 32);
+  ctx.lineTo(cx + 100, cy - 62);
   ctx.stroke();
 
-  // Slash /
-  ctx.beginPath();
-  ctx.moveTo(cx + 25, cy - 80);
-  ctx.lineTo(cx - 25, cy + 80);
   ctx.strokeStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.moveTo(cx + 52, cy - 62);
+  ctx.lineTo(cx + 100, cy - 62);
+  ctx.lineTo(cx + 100, cy - 14);
   ctx.stroke();
 
-  // Right Bracket >
-  ctx.beginPath();
-  ctx.moveTo(cx + 75, cy - 65);
-  ctx.lineTo(cx + 140, cy);
-  ctx.lineTo(cx + 75, cy + 65);
-  ctx.strokeStyle = '#00f0ff';
-  ctx.stroke();
-  ctx.shadowBlur = 0;
-
-  // Title - Crisp Dual Pass
-  drawCrispTitle(ctx, 'SOFTWARE', 'DEVELOPMENT', 525, 585, '#00f0ff');
-
-  // Description - High Legibility
-  drawCrispSubtext(ctx, 'Custom software. Scalable', 'web & mobile applications.', 660, 700);
-
-  // Tech Badges
-  const badges = ['REACT / NEXT.JS', 'FASTAPI', 'IOS & ANDROID'];
-  ctx.font = '700 15px "JetBrains Mono", monospace';
-  const startX = 230, gap = 188;
-  badges.forEach((b, i) => {
-    const bx = startX + i * gap;
-    ctx.strokeStyle = 'rgba(0, 240, 255, 0.6)';
-    ctx.lineWidth = 1.5;
-    ctx.fillStyle = 'rgba(0, 240, 255, 0.12)';
-    ctx.beginPath();
-    ctx.roundRect(bx - 85, 775, 170, 42, 21);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#38bdf8';
-    ctx.fillText(b, bx, 802);
-  });
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.needsUpdate = true;
-  return texture;
-}
-
-// ----------------------------------------------------
-// FACE 2 (RIGHT): TECHNOLOGY CONSULTING
-// ----------------------------------------------------
-function createTechConsultingFaceTexture() {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 1024;
-  const ctx = canvas.getContext('2d');
-
-  drawPanelBase(ctx, '// CORE SERVICE • 02', '#00f0ff', '#38bdf8');
-
-  const cx = 512, cy = 320;
-
-  // AI Brain Icon
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = '#00f0ff';
-  ctx.shadowColor = '#00f0ff';
-  ctx.shadowBlur = 16;
-
-  // Left Hemisphere Lobes
-  ctx.beginPath();
-  ctx.arc(cx - 45, cy - 35, 30, Math.PI * 0.5, Math.PI * 1.5);
-  ctx.arc(cx - 30, cy - 65, 25, Math.PI * 0.8, Math.PI * 1.8);
-  ctx.arc(cx - 10, cy - 70, 20, Math.PI * 0.9, Math.PI * 1.9);
-  ctx.arc(cx - 50, cy + 15, 26, Math.PI * 0.7, Math.PI * 1.7);
-  ctx.arc(cx - 35, cy + 50, 24, Math.PI * 0.6, Math.PI * 1.6);
-  ctx.stroke();
-
-  // Right Hemisphere Lobes
-  ctx.beginPath();
-  ctx.arc(cx + 45, cy - 35, 30, -Math.PI * 0.5, Math.PI * 0.5);
-  ctx.arc(cx + 30, cy - 65, 25, -Math.PI * 0.8, Math.PI * 0.2);
-  ctx.arc(cx + 10, cy - 70, 20, -Math.PI * 0.9, Math.PI * 0.1);
-  ctx.arc(cx + 50, cy + 15, 26, -Math.PI * 0.7, Math.PI * 0.3);
-  ctx.arc(cx + 35, cy + 50, 24, -Math.PI * 0.6, Math.PI * 0.4);
-  ctx.stroke();
-
-  // Central Synaptic Ridge
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - 75);
-  ctx.lineTo(cx, cy + 70);
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = '#ffffff';
-  ctx.stroke();
-
-  // Synaptic Nodes (Dots)
-  const nodes = [
-    [cx - 35, cy - 40], [cx + 35, cy - 40],
-    [cx - 45, cy + 10], [cx + 45, cy + 10],
-    [cx - 20, cy + 45], [cx + 20, cy + 45]
-  ];
-  ctx.fillStyle = '#ffffff';
-  nodes.forEach(([nx, ny]) => {
-    ctx.beginPath();
-    ctx.arc(nx, ny, 4.5, 0, Math.PI * 2);
-    ctx.fill();
-  });
-  ctx.shadowBlur = 0;
-
-  // Title - Crisp Dual Pass
-  drawCrispTitle(ctx, 'TECHNOLOGY', 'CONSULTING', 520, 580, '#00f0ff');
-
-  // Description - High Legibility
-  drawCrispSubtext(ctx, 'Strategic guidance for', 'a smarter tomorrow.', 655, 695);
-
-  // 4-Bar Ascending Growth Chart
-  const chartX = 512 - 80, chartY = 820;
-  const barHeights = [26, 46, 68, 96];
-  barHeights.forEach((bh, i) => {
-    const bx = chartX + i * 44;
-    const by = chartY - bh;
-    const bGrad = ctx.createLinearGradient(bx, by, bx, chartY);
-    bGrad.addColorStop(0, '#00f0ff');
-    bGrad.addColorStop(1, '#0284c7');
-    ctx.fillStyle = bGrad;
-    ctx.beginPath();
-    ctx.roundRect(bx, by, 28, bh, [5, 5, 0, 0]);
-    ctx.fill();
-  });
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.needsUpdate = true;
-  return texture;
-}
-
-// ----------------------------------------------------
-// FACE 3 (LEFT): IT SERVICES
-// ----------------------------------------------------
-function createITServicesFaceTexture() {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 1024;
-  const ctx = canvas.getContext('2d');
-
-  drawPanelBase(ctx, '// CORE SERVICE • 03', '#10b981', '#34d399');
-
-  const cx = 512, cy = 320;
-
-  // Laptop Icon
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = '#10b981';
-  ctx.shadowColor = '#10b981';
-  ctx.shadowBlur = 16;
-
-  // Screen Bezel
-  ctx.beginPath();
-  ctx.roundRect(cx - 90, cy - 75, 180, 115, 8);
-  ctx.fillStyle = '#061727';
-  ctx.fill();
-  ctx.stroke();
-
-  // Screen display </> prompt
-  ctx.font = '700 28px "JetBrains Mono", monospace';
-  ctx.fillStyle = '#34d399';
-  ctx.textAlign = 'center';
-  ctx.fillText('</>', cx, cy - 5);
-
-  // Laptop Base
-  ctx.beginPath();
-  ctx.moveTo(cx - 115, cy + 40);
-  ctx.lineTo(cx + 115, cy + 40);
-  ctx.lineTo(cx + 100, cy + 55);
-  ctx.lineTo(cx - 100, cy + 55);
-  ctx.closePath();
-  ctx.fillStyle = '#10b981';
-  ctx.fill();
-  ctx.shadowBlur = 0;
-
-  // Title - Crisp Dual Pass
-  drawCrispTitle(ctx, 'IT SERVICES', null, 540, null, '#10b981');
-
-  // Description - High Legibility
-  drawCrispSubtext(ctx, 'Network, cloud, support', '& system management.', 635, 675);
-
-  // Bottom Cloud & Server Rack Icons
-  // Left: Cloud Icon
-  const cX = 390, cY = 780;
-  ctx.beginPath();
-  ctx.arc(cX - 16, cY, 20, Math.PI * 0.7, Math.PI * 1.8);
-  ctx.arc(cX + 10, cY - 14, 25, Math.PI * 0.9, Math.PI * 2.0);
-  ctx.arc(cX + 34, cY, 18, Math.PI * 1.3, Math.PI * 2.4);
-  ctx.closePath();
-  ctx.strokeStyle = '#10b981';
-  ctx.lineWidth = 3.5;
-  ctx.stroke();
-
-  // Right: 3-tier Server Rack
-  const sX = 570, sY = 740;
-  for (let r = 0; r < 3; r++) {
-    const ry = sY + r * 25;
-    ctx.strokeStyle = '#10b981';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.roundRect(sX, ry, 80, 18, 4);
-    ctx.stroke();
-
-    // LED dots
-    ctx.fillStyle = r === 1 ? '#00f0ff' : '#10b981';
-    ctx.beginPath();
-    ctx.arc(sX + 12, ry + 9, 3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(sX + 24, ry + 9, 3, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.needsUpdate = true;
-  return texture;
-}
-
-// ----------------------------------------------------
-// FACE 4 (BACK): SECURITY & DATA PROTECTION
-// ----------------------------------------------------
-function createSecurityFaceTexture() {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 1024;
-  const ctx = canvas.getContext('2d');
-
-  drawPanelBase(ctx, '// SECURITY CORE • 04', '#00f0ff', '#10b981');
-
-  const cx = 512, cy = 320;
-
-  // Security Shield with Padlock
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = '#00f0ff';
-  ctx.shadowColor = '#00f0ff';
-  ctx.shadowBlur = 18;
-
-  // Shield Outline
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - 85);
-  ctx.lineTo(cx + 70, cy - 65);
-  ctx.lineTo(cx + 70, cy + 10);
-  ctx.bezierCurveTo(cx + 70, cy + 65, cx, cy + 100, cx, cy + 110);
-  ctx.bezierCurveTo(cx, cy + 100, cx - 70, cy + 65, cx - 70, cy + 10);
-  ctx.lineTo(cx - 70, cy - 65);
-  ctx.closePath();
-  ctx.stroke();
-
-  // Padlock Shackle
-  ctx.beginPath();
-  ctx.arc(cx, cy - 10, 20, Math.PI, 0);
-  ctx.lineWidth = 4.5;
-  ctx.strokeStyle = '#ffffff';
-  ctx.stroke();
-
-  // Padlock Body
-  ctx.beginPath();
-  ctx.roundRect(cx - 26, cy - 10, 52, 42, 6);
-  ctx.fillStyle = '#00f0ff';
-  ctx.fill();
-  ctx.shadowBlur = 0;
-
-  // Keyhole
-  ctx.fillStyle = '#061727';
-  ctx.beginPath();
-  ctx.arc(cx, cy + 7, 4.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillRect(cx - 2.5, cy + 7, 5, 10);
-
-  // Title - Crisp Dual Pass
-  drawCrispTitle(ctx, 'SECURITY &', 'DATA PROTECTION', 515, 575, '#00f0ff');
-
-  // Description - High Legibility
-  drawCrispSubtext(ctx, 'Your data. Our priority.', null, 660, null);
-
-  // Telemetry tags
-  ctx.font = '700 17px "JetBrains Mono", monospace';
-  ctx.fillStyle = '#10b981';
-  ctx.fillText('ZERO-TRUST ARCHITECTURE // 256-BIT ENCRYPTION', 512, 765);
-  ctx.fillStyle = '#f8fafc';
-  ctx.fillText('100% GIT IP RIGHTS HANDOVER', 512, 805);
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.needsUpdate = true;
-  return texture;
-}
-
-// ----------------------------------------------------
-// FACE 5 (BOTTOM): PARTNERSHIP & SUPPORT
-// ----------------------------------------------------
-function createPartnershipFaceTexture() {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 1024;
-  const ctx = canvas.getContext('2d');
-
-  drawPanelBase(ctx, '// ALLIANCE • 05', '#10b981', '#00f0ff');
-
-  const cx = 512, cy = 330;
-
-  // Handshake Icon
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = '#10b981';
-  ctx.shadowColor = '#10b981';
-  ctx.shadowBlur = 18;
-
-  // Left Cuff
-  ctx.beginPath();
-  ctx.moveTo(cx - 100, cy - 35);
-  ctx.lineTo(cx - 68, cy - 10);
-  ctx.lineTo(cx - 85, cy + 15);
-  ctx.stroke();
-
-  // Right Cuff
-  ctx.beginPath();
-  ctx.moveTo(cx + 100, cy - 35);
-  ctx.lineTo(cx + 68, cy - 10);
-  ctx.lineTo(cx + 85, cy + 15);
-  ctx.strokeStyle = '#00f0ff';
-  ctx.stroke();
-
-  // Clasping Hands
-  ctx.beginPath();
-  ctx.moveTo(cx - 68, cy - 10);
-  ctx.lineTo(cx - 20, cy + 25);
-  ctx.lineTo(cx + 20, cy + 25);
-  ctx.lineTo(cx + 68, cy - 10);
-  ctx.lineTo(cx + 42, cy - 35);
-  ctx.lineTo(cx - 42, cy - 35);
-  ctx.closePath();
-  ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
-  ctx.fill();
-  ctx.strokeStyle = '#34d399';
-  ctx.stroke();
-
-  // Interlocking fingers
-  ctx.beginPath();
-  ctx.moveTo(cx - 16, cy - 20); ctx.lineTo(cx - 6, cy + 6);
-  ctx.moveTo(cx + 6, cy - 20); ctx.lineTo(cx + 16, cy + 6);
-  ctx.lineWidth = 3.5;
-  ctx.strokeStyle = '#ffffff';
-  ctx.stroke();
-  ctx.shadowBlur = 0;
-
-  // Title - Crisp Dual Pass
-  drawCrispTitle(ctx, 'PARTNERSHIP', '& SUPPORT', 515, 575, '#10b981');
-
-  // Description - High Legibility
-  drawCrispSubtext(ctx, 'Your success is our priority.', null, 660, null);
-
-  // Direct founder contact
-  ctx.font = '700 17px "JetBrains Mono", monospace';
-  ctx.fillStyle = '#00f0ff';
-  ctx.fillText('DIRECT ARCHITECT ACCESS: SUBASH BHANDARI', 512, 765);
-  ctx.fillStyle = '#34d399';
-  ctx.fillText('WHATSAPP: +977 9763876490', 512, 805);
+  drawCrispTitle(ctx, 'DIGITAL', 'MARKETING', 525, 620);
+  drawCrispSubtext(ctx, 'Technical SEO, paid ads &', 'measurable client growth.', 705, 758);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.needsUpdate = true;
@@ -1050,53 +706,60 @@ function init3DTechCubeEngine() {
   // Maximum Anisotropy for Razor-Sharp Angled Textures
   const maxAnisotropy = cubeRenderer.capabilities.getMaxAnisotropy();
 
-  // 6 Exploded Floating Glass Service Panels
+  // 6 Interactive Service Panels (Mapped 1:1 to Service Facility Modal)
   const panelConfigs = [
     {
       name: 'front',
-      texture: createFrontBrandFaceTexture(),
-      pos: [0, 0, 1.20],
+      serviceIdx: 0,
+      texture: createWebDevFaceTexture(),
+      pos: [0, 0, 1.18],
       rot: [0, 0, 0],
-      edgeColor: 0x10b981
+      edgeColor: 0x38bdf8
     },
     {
       name: 'top',
-      texture: createSoftwareDevFaceTexture(),
-      pos: [0, 1.20, 0],
+      serviceIdx: 1,
+      texture: create3DDesignFaceTexture(),
+      pos: [0, 1.18, 0],
       rot: [-Math.PI / 2, 0, 0],
-      edgeColor: 0x00f0ff
+      edgeColor: 0xff6b00
     },
     {
       name: 'right',
-      texture: createTechConsultingFaceTexture(),
-      pos: [1.20, 0, 0],
+      serviceIdx: 2,
+      texture: createAIConsultantFaceTexture(),
+      pos: [1.18, 0, 0],
       rot: [0, Math.PI / 2, 0],
-      edgeColor: 0x00f0ff
+      edgeColor: 0x10b981
     },
     {
       name: 'left',
-      texture: createITServicesFaceTexture(),
-      pos: [-1.20, 0, 0],
+      serviceIdx: 3,
+      texture: createAppDevFaceTexture(),
+      pos: [-1.18, 0, 0],
       rot: [0, -Math.PI / 2, 0],
-      edgeColor: 0x10b981
+      edgeColor: 0x38bdf8
     },
     {
       name: 'back',
-      texture: createSecurityFaceTexture(),
-      pos: [0, 0, -1.20],
+      serviceIdx: 4,
+      texture: createBrandingFaceTexture(),
+      pos: [0, 0, -1.18],
       rot: [0, Math.PI, 0],
-      edgeColor: 0x00f0ff
+      edgeColor: 0xa78bfa
     },
     {
       name: 'bottom',
-      texture: createPartnershipFaceTexture(),
-      pos: [0, -1.20, 0],
+      serviceIdx: 5,
+      texture: createMarketingFaceTexture(),
+      pos: [0, -1.18, 0],
       rot: [Math.PI / 2, 0, 0],
-      edgeColor: 0x10b981
+      edgeColor: 0xff6b00
     }
   ];
 
   const panelGeo = new THREE.BoxGeometry(2.18, 2.18, 0.05);
+  const interactivePanels = [];
 
   panelConfigs.forEach(cfg => {
     // Enable Anisotropic Filtering on Every Texture
@@ -1113,15 +776,16 @@ function init3DTechCubeEngine() {
       roughness: 0.2
     });
 
-    // Emissive/Self-Illuminating Front Face: Never washed out by scene glare!
+    // Self-Illuminating Front Face: Always crisp & high-contrast
     const frontFaceMat = new THREE.MeshBasicMaterial({
       map: cfg.texture,
       transparent: true,
-      opacity: 0.98
+      opacity: 0.99
     });
 
     const materials = [sideMat, sideMat, sideMat, sideMat, frontFaceMat, sideMat];
     const panelMesh = new THREE.Mesh(panelGeo, materials);
+    panelMesh.userData = { serviceIdx: cfg.serviceIdx, faceName: cfg.name };
 
     panelMesh.position.set(cfg.pos[0], cfg.pos[1], cfg.pos[2]);
     panelMesh.rotation.set(cfg.rot[0], cfg.rot[1], cfg.rot[2]);
@@ -1131,11 +795,12 @@ function init3DTechCubeEngine() {
     const edgesMat = new THREE.LineBasicMaterial({
       color: cfg.edgeColor,
       transparent: true,
-      opacity: 0.65
+      opacity: 0.72
     });
     const edgesMesh = new THREE.LineSegments(edgesGeo, edgesMat);
     panelMesh.add(edgesMesh);
 
+    interactivePanels.push(panelMesh);
     cubeGroup.add(panelMesh);
   });
 
@@ -1282,20 +947,26 @@ function init3DTechCubeEngine() {
   rimLightWarm.position.set(5, -4, 4);
   cubeScene.add(rimLightWarm);
 
-  // Interactive Drag, Hover & Parallax Tilt
+  // Interactive Drag, Hover, Parallax Tilt & Click-to-Open Facility Raycaster
+  const raycaster = new THREE.Raycaster();
+  const pointerNDC = new THREE.Vector2();
   let isDraggingCube = false;
   let isHovered = false;
+  let pointerDownPos = { x: 0, y: 0 };
   let prevPointer = { x: 0, y: 0 };
   let velocity = { x: 0, y: 0.0045 };
   let targetTilt = { x: 0, y: 0 };
 
   const domEl = cubeRenderer.domElement;
   domEl.style.touchAction = 'pan-y';
+  domEl.style.cursor = 'grab';
 
   domEl.addEventListener('pointerdown', (e) => {
     isDraggingCube = true;
+    pointerDownPos = { x: e.clientX, y: e.clientY };
     prevPointer = { x: e.clientX, y: e.clientY };
     velocity = { x: 0, y: 0 };
+    domEl.style.cursor = 'grabbing';
   });
 
   window.addEventListener('pointermove', (e) => {
@@ -1312,12 +983,33 @@ function init3DTechCubeEngine() {
     prevPointer = { x: e.clientX, y: e.clientY };
   });
 
-  window.addEventListener('pointerup', () => {
+  window.addEventListener('pointerup', (e) => {
+    if (!isDraggingCube) return;
     isDraggingCube = false;
+    domEl.style.cursor = 'pointer';
+
+    // Detect clean click/tap (< 8px movement) to open clicked face's facility modal
+    const moveDist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+    if (moveDist < 8) {
+      const rect = domEl.getBoundingClientRect();
+      if (
+        e.clientX >= rect.left && e.clientX <= rect.right &&
+        e.clientY >= rect.top && e.clientY <= rect.bottom
+      ) {
+        pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointerNDC, cubeCamera);
+        const hits = raycaster.intersectObjects(interactivePanels, false);
+        if (hits.length > 0 && typeof hits[0].object.userData.serviceIdx === 'number') {
+          openServiceModal(hits[0].object.userData.serviceIdx);
+        }
+      }
+    }
   });
 
   window.addEventListener('pointercancel', () => {
     isDraggingCube = false;
+    domEl.style.cursor = 'grab';
   });
 
   // Slow down on container hover for comfortable reading of services
@@ -1855,22 +1547,22 @@ function getBotAIResponse(query) {
     };
   } else if (q.includes('contact') || q.includes('phone') || q.includes('whatsapp') || q.includes('number') || q.includes('email') || q.includes('subash')) {
     return {
-      text: "💬 You can contact Lead Architect Subash Bhandari directly on WhatsApp at +977 9763876490 or email viperintelligence1@gmail.com!",
+      text: "You can reach Lead Architect Subash Bhandari directly on WhatsApp at +977 9763876490, or email info@viperintelligence.com.np / hello@viperintelligence.com.np.",
       eyeState: 'smart'
     };
   } else if (q.includes('rohan') || q.includes('founder') || q.includes('team') || q.includes('who built')) {
     return {
-      text: "👥 Viper Intelligence is founded by Subash Bhandari (Lead Architect) & Rohan Aacharya (Lead Engineer)! I am Alex, their AI companion!",
+      text: "Viper Intelligence is founded by Subash Bhandari (Lead Architect) & Rohan Aacharya (Lead Engineer) in Kohalpur, Banke.",
       eyeState: 'happy'
     };
-  } else if (q.includes('service') || q.includes('web') || q.includes('app') || q.includes('hosting') || q.includes('brand') || q.includes('marketing')) {
+  } else if (q.includes('service') || q.includes('web') || q.includes('app') || q.includes('3d') || q.includes('ai') || q.includes('brand') || q.includes('marketing')) {
     return {
-      text: "⚡ We build custom Web Apps (React/Next.js), Mobile Apps (iOS/Android), Managed Cloud Hosting, Branding, and Digital Marketing funnels!",
+      text: "We provide Web Development, App Development, 3D Design & WebGL, AI Consulting, Branding & UI Design, and Digital Marketing.",
       eyeState: 'smart'
     };
-  } else if (q.includes('project') || q.includes('ielts') || q.includes('cafe') || q.includes('dental') || q.includes('work')) {
+  } else if (q.includes('project') || q.includes('ielts') || q.includes('pte') || q.includes('cafe') || q.includes('dental') || q.includes('work')) {
     return {
-      text: "🚀 Check out our recent deliverables: Master IELTS AI (masterieltsai.com), Specialty Coffee Cafe, and Angel Family Dentistry!",
+      text: "Check out our live client platforms: Master PTE AI (pte-self.vercel.app), Master IELTS AI (masterieltsai.com), Specialty Coffee Cafe, and Angel Family Dentistry!",
       eyeState: 'star'
     };
   } else if (q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('namaste')) {
@@ -1984,40 +1676,40 @@ function init3DCardParallaxEngine() {
 // ============================================
 const SERVICES_MODAL_DATA = [
   {
-    id: 0, title: 'Web Development', category: 'FULL-STACK ENGINEERING', icon: '⚡',
-    desc: 'Custom high-performance web applications built with React, Next.js, and serverless edge architecture.',
-    features: ['✓ Custom Single Page Applications', '✓ REST & GraphQL APIs', '✓ Sub-second edge deployment', '✓ Glassmorphic responsive UI'],
-    tech: ['React.js', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js']
+    id: 0, title: 'Web Development', category: '01 / FULL-STACK WEB', icon: '</>',
+    desc: 'Custom websites, SaaS dashboards, and fast web applications built with React, Next.js, and Node.js. Clean code with full Git repository handover.',
+    features: ['✓ Responsive React & Next.js web applications', '✓ Custom REST APIs & database integration', '✓ Fast page loads & SEO-ready markup', '✓ 100% source code & Git handover'],
+    tech: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js']
   },
   {
-    id: 1, title: 'Web Hosting & Cloud', category: 'CLOUD INFRASTRUCTURE', icon: '☁️',
-    desc: 'Enterprise managed cloud hosting with automated SSL, DDoS prevention, and high-availability monitoring.',
-    features: ['✓ Global Edge CDN', '✓ Daily Backups & Restore', '✓ Free SSL & DDoS Protection', '✓ High-Availability Cloud SLA'],
-    tech: ['Cloudflare', 'AWS', 'Docker', 'Kubernetes', 'Nginx']
+    id: 1, title: '3D Design & WebGL', category: '02 / 3D STUDIO', icon: '3D',
+    desc: 'Interactive 3D web experiences, product showcases, and custom 3D brand assets built with Three.js and Blender to help your product stand out.',
+    features: ['✓ Interactive Three.js & WebGL hero scenes', '✓ 3D product modeling & lighting renders', '✓ Custom 3D brand icons & motion visuals', '✓ Mobile-optimized WebGL performance'],
+    tech: ['Three.js', 'Blender', 'Spline', 'WebGL', 'GLSL']
   },
   {
-    id: 2, title: 'Branding & Design System', category: 'BRAND ARCHITECTURE', icon: '🎨',
-    desc: 'Complete brand identity packages, 3D assets, logo guidelines, and unified design token systems.',
-    features: ['✓ Brand Identity & Guidelines', '✓ Modular Design Tokens', '✓ 3D WebGL Visual Assets', '✓ Marketing Collateral'],
-    tech: ['Figma', 'Blender', 'Illustrator', 'Spline', 'Storybook']
+    id: 2, title: 'AI Consultant', category: '03 / AI ADVISORY & SYSTEMS', icon: 'AI',
+    desc: 'Practical AI consulting and implementation — from custom RAG chatbots trained on your documents to automated business workflows and AI exam evaluators.',
+    features: ['✓ AI readiness audit & integration roadmap', '✓ Custom RAG chatbots & AI tutors', '✓ Workflow & customer-support automation', '✓ LLM API integration & prompt evaluation'],
+    tech: ['OpenAI / Gemini APIs', 'Python', 'LangChain', 'pgvector', 'FastAPI']
   },
   {
-    id: 3, title: 'App Development', category: 'MOBILE SUITE', icon: '📱',
-    desc: 'Native iOS & Android mobile applications crafted with React Native & Flutter for fluid 60fps motion.',
-    features: ['✓ Cross-platform iOS & Android', '✓ Offline Sync & Push Pipelines', '✓ Biometric Auth & Encryption', '✓ Store Publishing'],
-    tech: ['React Native', 'Flutter', 'Swift', 'Kotlin', 'Firebase']
+    id: 3, title: 'App Development', category: '04 / MOBILE APPS', icon: 'APP',
+    desc: 'Cross-platform iOS and Android mobile apps built with React Native and Flutter — smooth animations, offline support, and store-ready builds.',
+    features: ['✓ Single codebase for iOS & Android', '✓ Offline caching & push notifications', '✓ Secure authentication & local payments', '✓ App Store & Play Store submission support'],
+    tech: ['React Native', 'Flutter', 'TypeScript', 'Firebase', 'REST APIs']
   },
   {
-    id: 4, title: 'Digital Marketing & SEO', category: 'GROWTH ENGINE', icon: '📈',
-    desc: 'Data-driven search engine optimization, Google Ads management, and social media growth strategies.',
-    features: ['✓ Technical SEO Audit', '✓ High-Conversion PPC Ads', '✓ Social Media Strategy', '✓ Funnel Analytics'],
-    tech: ['Google Analytics 4', 'SEMrush', 'Meta Ads', 'HubSpot']
+    id: 4, title: 'Branding & UI Design', category: '05 / DESIGN SYSTEMS', icon: 'UI',
+    desc: 'Thoughtful visual identity, logos, Figma prototypes, and reusable component libraries crafted so your brand feels cohesive across every screen.',
+    features: ['✓ Logo, typography & color systems', '✓ Wireframes & interactive Figma prototypes', '✓ Accessible UI component libraries', '✓ Pitch decks & social brand kits'],
+    tech: ['Figma', 'Illustrator', 'Photoshop', 'Framer', 'Design Tokens']
   },
   {
-    id: 5, title: 'UI/UX & Product Design', category: 'PRODUCT ARCHITECTURE', icon: '✨',
-    desc: 'User-centric wireframing, interactive prototyping, and usability testing.',
-    features: ['✓ User Research & Wireframes', '✓ Clickable Prototypes', '✓ WCAG 2.1 Accessibility', '✓ Micro-Animations'],
-    tech: ['Figma', 'Protopie', 'Framer', 'Adobe XD']
+    id: 5, title: 'Digital Marketing & SEO', category: '06 / GROWTH', icon: 'SEO',
+    desc: 'Honest, data-backed technical SEO, Google Ads, and social media campaigns focused on bringing real leads and measurable ROI.',
+    features: ['✓ Technical SEO & Core Web Vitals tuning', '✓ Google Search & Meta ad campaigns', '✓ Landing page conversion optimization', '✓ Monthly analytics & lead tracking'],
+    tech: ['Google Analytics 4', 'Search Console', 'Google Ads', 'Meta Ads']
   }
 ];
 
@@ -2116,9 +1808,9 @@ function initTypewriter() {
 
   const phrases = [
     "mobile & web applications",
-    "cloud web hosting platforms",
-    "custom enterprise software",
-    "branding & graphic designs"
+    "interactive 3D web experiences",
+    "practical AI consulting & tools",
+    "branding & UI design systems"
   ];
 
   let phraseIdx = 0;
@@ -2787,25 +2479,22 @@ const ARCHITECTURE_DATA = {
 }`
   },
   devops: {
-    category: 'INFRASTRUCTURE & COMPLIANCE',
-    title: 'Zero-Trust Cloud WAF & Git IP Handover',
-    desc: 'Production infrastructure guarded by Cloudflare WAF, rate limiting, and automated CI/CD pipelines. Every contract includes 100% full source code and infrastructure-as-code handover.',
+    category: '3D DESIGN & INTERACTIVE WEBGL',
+    title: 'Interactive 3D Models, Product Visuals & Motion',
+    desc: 'We design and optimize custom 3D assets, interactive Three.js web scenes, and branded visual motion that run smoothly on both desktop and mobile browsers.',
     metrics: [
-      { label: 'DDoS & Edge Protection', val: 'Cloudflare WAF' },
-      { label: 'Release Workflow', val: 'Automated CI/CD' },
-      { label: 'Client IP Ownership', val: '100% Full Git' },
-      { label: 'Transport Security', val: 'TLS 1.3 Active' }
+      { label: '3D Web Engine', val: 'Three.js / WebGL' },
+      { label: 'Asset Pipeline', val: 'Blender & GLTF' },
+      { label: 'Client IP Ownership', val: '100% Full Source' },
+      { label: 'Frame Performance', val: 'Mobile-Optimized' }
     ],
-    code: `<span class="c-comment">// Infrastructure-As-Code (Terraform / Cloudflare)</span>
-<span class="c-keyword">resource</span> <span class="c-str">"cloudflare_ruleset"</span> <span class="c-str">"viper_waf"</span> {
-  zone_id     = <span class="c-func">var.zone_id</span>
-  name        = <span class="c-str">"Viper Enterprise Threat Defense"</span>
-  kind        = <span class="c-str">"zone"</span>
-  phase       = <span class="c-str">"http_request_firewall_managed"</span>
-  rules {
-    action = <span class="c-str">"block"</span>
-    expression = <span class="c-str">"(cf.threat_score gt 15)"</span>
-  }
+    code: `<span class="c-comment">// Interactive 3D Product Scene (Three.js)</span>
+<span class="c-keyword">import</span> * <span class="c-keyword">as</span> <span class="c-type">THREE</span> <span class="c-keyword">from</span> <span class="c-str">'three'</span>;
+
+<span class="c-keyword">export function</span> <span class="c-func">createStudioScene</span>(canvas) {
+  <span class="c-keyword">const</span> renderer = <span class="c-keyword">new</span> <span class="c-type">THREE.WebGLRenderer</span>({ antialias: <span class="c-keyword">true</span> });
+  renderer.<span class="c-func">setPixelRatio</span>(Math.<span class="c-func">min</span>(window.devicePixelRatio, <span class="c-num">2</span>));
+  <span class="c-keyword">return</span> { renderer, lighting: <span class="c-str">'3-point-studio'</span> };
 }`
   }
 };
