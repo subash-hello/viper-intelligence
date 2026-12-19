@@ -146,19 +146,70 @@ function playSciFiBeep(type = 'chirp') {
   } catch (e) {}
 }
 
-// Web Speech Synthesis Voice Helper (Strips emojis so browser doesn't speak emoji names)
+// Cached Natural Neural Voice Selector for VIPER BOT
+let cachedPreferredVoice = null;
+
+function selectAttractiveVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return null;
+
+  // Priority order: warm, natural Neural / HD English voices across Edge, Chrome, Safari, iOS, Android
+  const preferredMatchers = [
+    v => /Microsoft Aria Online.*Natural/i.test(v.name),
+    v => /Microsoft Jenny Online.*Natural/i.test(v.name),
+    v => /Microsoft Sonia Online.*Natural/i.test(v.name),
+    v => /Microsoft Guy Online.*Natural/i.test(v.name),
+    v => /Natural/i.test(v.name) && /^en/i.test(v.lang),
+    v => /Google UK English Female/i.test(v.name),
+    v => /Google US English/i.test(v.name),
+    v => /(Samantha|Ava|Allison|Serena|Karen|Moira|Tessa|Siri)/i.test(v.name) && /^en/i.test(v.lang),
+    v => /Google/i.test(v.name) && /^en/i.test(v.lang),
+    v => /^en-(US|GB|AU)/i.test(v.lang) && !/Zira|David|eSpeak/i.test(v.name),
+    v => /^en/i.test(v.lang)
+  ];
+
+  for (const match of preferredMatchers) {
+    const found = voices.find(match);
+    if (found) {
+      cachedPreferredVoice = found;
+      return found;
+    }
+  }
+  cachedPreferredVoice = voices[0] || null;
+  return cachedPreferredVoice;
+}
+
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => {
+    selectAttractiveVoice();
+  };
+  selectAttractiveVoice();
+}
+
+// Web Speech Synthesis Voice Helper (Natural, warm concierge voice)
 function speakRobotMessage(text) {
-  playSciFiBeep('talk');
+  playSciFiBeep('chirp');
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel(); // Stop ongoing speech
-    
-    // Clean emojis from spoken text so speech engine reads clean sentences
-    const cleanSpeechText = text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F700}-\u{1F77F}\u{1F780}-\u{1F7FF}\u{1F800}-\u{1F8FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{2300}-\u{23FF}]/gu, '').trim();
+
+    // Strip emojis & make symbols read naturally
+    const cleanSpeechText = text
+      .replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F700}-\u{1F77F}\u{1F780}-\u{1F7FF}\u{1F800}-\u{1F8FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{2300}-\u{23FF}]/gu, '')
+      .replace(/Rs\s*/g, 'Rupees ')
+      .replace(/&/g, ' and ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (!cleanSpeechText) return;
 
     const utterance = new SpeechSynthesisUtterance(cleanSpeechText);
-    utterance.pitch = 1.35; // Cute sci-fi robot voice pitch
-    utterance.rate = 1.05;  // Energetic robotic rhythm
-    utterance.volume = 1.0;
+    const voice = cachedPreferredVoice || selectAttractiveVoice();
+    if (voice) utterance.voice = voice;
+    utterance.lang = (voice && voice.lang) || 'en-US';
+    utterance.pitch = 1.04; // Warm, natural, pleasant tone (no squeaky chipmunk pitch)
+    utterance.rate = 0.98;  // Clear, confident conversational pace
+    utterance.volume = 0.95;
     window.speechSynthesis.speak(utterance);
   }
 }
@@ -1132,32 +1183,45 @@ function createRobotVisorTexture(eyeState = 'happy') {
   canvas.width = 512;
   canvas.height = 256;
   const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, 512, 256);
 
-  const bgGrad = ctx.createRadialGradient(256, 128, 10, 256, 128, 260);
-  bgGrad.addColorStop(0, '#0f172a');
-  bgGrad.addColorStop(1, '#020617');
+  // Smooth pill-shaped obsidian glass visor with subtle top glass reflection
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(14, 14, 484, 228, 96);
+  ctx.clip();
+
+  const bgGrad = ctx.createRadialGradient(256, 110, 15, 256, 128, 265);
+  bgGrad.addColorStop(0, '#0f1c34');
+  bgGrad.addColorStop(0.7, '#060c18');
+  bgGrad.addColorStop(1, '#02050c');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, 512, 256);
 
-  ctx.strokeStyle = 'rgba(16, 185, 129, 0.12)';
-  ctx.lineWidth = 2;
-  for (let i = 0; i < 256; i += 8) {
-    ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
-  }
+  // Subtle curved top glass highlight reflection
+  const sheenGrad = ctx.createLinearGradient(0, 14, 0, 110);
+  sheenGrad.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
+  sheenGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  ctx.fillStyle = sheenGrad;
+  ctx.beginPath();
+  ctx.ellipse(256, 42, 200, 44, 0, 0, Math.PI * 2);
+  ctx.fill();
 
-  ctx.shadowBlur = 24;
+  ctx.shadowBlur = 22;
 
   if (eyeState === 'happy') {
-    ctx.strokeStyle = '#10b981';
-    ctx.shadowColor = '#10b981';
-    ctx.lineWidth = 16;
+    ctx.strokeStyle = '#38bdf8';
+    ctx.shadowColor = '#38bdf8';
+    ctx.lineWidth = 18;
     ctx.lineCap = 'round';
 
-    ctx.beginPath(); ctx.arc(160, 135, 42, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
-    ctx.beginPath(); ctx.arc(352, 135, 42, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+    ctx.beginPath(); ctx.arc(165, 134, 42, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+    ctx.beginPath(); ctx.arc(347, 134, 42, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
 
-    ctx.lineWidth = 8;
-    ctx.beginPath(); ctx.arc(256, 175, 24, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+    ctx.strokeStyle = '#10b981';
+    ctx.shadowColor = '#10b981';
+    ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.arc(256, 172, 26, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
   } else if (eyeState === 'smart') {
     ctx.fillStyle = '#38bdf8';
     ctx.shadowColor = '#38bdf8';
@@ -1212,6 +1276,15 @@ function createRobotVisorTexture(eyeState = 'happy') {
     ctx.beginPath(); ctx.arc(366, 112, 12, 0, Math.PI * 2); ctx.fill();
   }
 
+  ctx.restore();
+
+  // Crisp subtle cyan rim around the pill visor
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.roundRect(14, 14, 484, 228, 96);
+  ctx.stroke();
+
   const texture = new THREE.CanvasTexture(canvas);
   return texture;
 }
@@ -1264,9 +1337,13 @@ function init3DAIRobotEngine() {
   robotCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
   robotCamera.position.set(0, 0, 7.5);
 
-  robotRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  robotRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   robotRenderer.setSize(width, height);
   robotRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  if (THREE.ACESFilmicToneMapping) {
+    robotRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    robotRenderer.toneMappingExposure = 1.08;
+  }
 
   container.innerHTML = '';
   container.appendChild(robotRenderer.domElement);
@@ -1274,134 +1351,210 @@ function init3DAIRobotEngine() {
   robotGroup = new THREE.Group();
   robotScene.add(robotGroup);
 
-  const whiteArmorMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.35, roughness: 0.15, envMapIntensity: 1.5 });
-  const darkChromeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.95, roughness: 0.1 });
-  const emeraldGlowMat = new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.8, roughness: 0.2, emissive: 0x10b981, emissiveIntensity: 0.8 });
-  const orangeGlowMat = new THREE.MeshStandardMaterial({ color: 0xff6b00, metalness: 0.8, roughness: 0.2, emissive: 0xff6b00, emissiveIntensity: 0.8 });
+  // Studio-grade physical materials (Pearl Titanium + Brushed Slate + Obsidian Glass + Subtle Neon)
+  const pearlCeramicMat = new THREE.MeshPhysicalMaterial({
+    color: 0xd8e2f0,
+    metalness: 0.22,
+    roughness: 0.28,
+    clearcoat: 0.9,
+    clearcoatRoughness: 0.14
+  });
+  const slateTitaniumMat = new THREE.MeshStandardMaterial({
+    color: 0x1e293b,
+    metalness: 0.82,
+    roughness: 0.28
+  });
+  const darkChromeMat = new THREE.MeshStandardMaterial({
+    color: 0x0b1220,
+    metalness: 0.92,
+    roughness: 0.14
+  });
+  const emeraldGlowMat = new THREE.MeshStandardMaterial({
+    color: 0x10b981,
+    metalness: 0.5,
+    roughness: 0.2,
+    emissive: 0x10b981,
+    emissiveIntensity: 0.75
+  });
+  const cyanGlowMat = new THREE.MeshStandardMaterial({
+    color: 0x38bdf8,
+    metalness: 0.5,
+    roughness: 0.2,
+    emissive: 0x38bdf8,
+    emissiveIntensity: 0.7
+  });
 
+  // ── HEAD GROUP (Sleek Sculpted Pearl Helmet + Glossy Curved Obsidian Face Visor) ──
   headGroup = new THREE.Group();
-  headGroup.position.set(0, 1.05, 0);
+  headGroup.position.set(0, 1.08, 0);
   robotGroup.add(headGroup);
 
-  const helmetGeo = new THREE.SphereGeometry(0.95, 32, 32);
-  const helmetMesh = new THREE.Mesh(helmetGeo, whiteArmorMat);
-  helmetMesh.scale.set(1.15, 0.95, 1.05);
+  // Outer sculpted pearl-titanium helmet
+  const helmetGeo = new THREE.SphereGeometry(0.92, 48, 36);
+  const helmetMesh = new THREE.Mesh(helmetGeo, pearlCeramicMat);
+  helmetMesh.scale.set(1.16, 0.94, 0.98);
   headGroup.add(helmetMesh);
 
-  const visorCutGeo = new THREE.SphereGeometry(0.88, 32, 16, 0, Math.PI, 0.25, Math.PI * 0.55);
-  visorMaterial = new THREE.MeshBasicMaterial({ map: createRobotVisorTexture('happy'), side: THREE.FrontSide });
-  const visorMesh = new THREE.Mesh(visorCutGeo, visorMaterial);
-  visorMesh.rotation.y = -Math.PI / 2;
-  visorMesh.position.set(0, 0.05, 0.1);
+  // Dark obsidian visor bezel shell sitting cleanly in front of the helmet (zero Z-clipping!)
+  const visorBezelGeo = new THREE.SphereGeometry(0.86, 40, 24, -Math.PI * 0.36, Math.PI * 0.72, Math.PI * 0.26, Math.PI * 0.46);
+  const visorBezelMat = new THREE.MeshPhysicalMaterial({
+    color: 0x050914,
+    metalness: 0.4,
+    roughness: 0.08,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.05
+  });
+  const visorBezelMesh = new THREE.Mesh(visorBezelGeo, visorBezelMat);
+  visorBezelMesh.rotation.y = Math.PI / 2;
+  visorBezelMesh.scale.set(1.06, 0.96, 1.18);
+  visorBezelMesh.position.set(0, -0.02, 0.14);
+  headGroup.add(visorBezelMesh);
+
+  // Expressive Glowing LED Face Display Plane (Curved seamlessly over the obsidian visor)
+  const visorFaceGeo = new THREE.CylinderGeometry(0.96, 0.96, 0.62, 36, 1, true, -Math.PI * 0.27, Math.PI * 0.54);
+  visorMaterial = new THREE.MeshBasicMaterial({
+    map: createRobotVisorTexture('happy'),
+    transparent: true,
+    side: THREE.FrontSide
+  });
+  const visorMesh = new THREE.Mesh(visorFaceGeo, visorMaterial);
+  visorMesh.position.set(0, -0.01, 0.05);
   headGroup.add(visorMesh);
 
-  const earWingGeo = new THREE.ConeGeometry(0.25, 0.65, 16);
-  const earLeft = new THREE.Mesh(earWingGeo, whiteArmorMat);
-  earLeft.rotation.z = Math.PI / 3;
-  earLeft.position.set(-1.05, 0.35, 0);
+  // Sleek Headphone-Style Side Audio Pods (Left & Right)
+  const earCupGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.18, 32);
+  earCupGeo.rotateZ(Math.PI / 2);
+  const earRingGeo = new THREE.TorusGeometry(0.24, 0.025, 16, 32);
+  earRingGeo.rotateY(Math.PI / 2);
+
+  const earLeft = new THREE.Mesh(earCupGeo, slateTitaniumMat);
+  earLeft.position.set(-1.06, 0.02, 0);
   headGroup.add(earLeft);
+  const earLeftRing = new THREE.Mesh(earRingGeo, cyanGlowMat);
+  earLeftRing.position.set(-1.16, 0.02, 0);
+  headGroup.add(earLeftRing);
 
-  const earLeftTip = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), emeraldGlowMat);
-  earLeftTip.position.set(-1.25, 0.5, 0);
-  headGroup.add(earLeftTip);
-
-  const earRight = new THREE.Mesh(earWingGeo, whiteArmorMat);
-  earRight.rotation.z = -Math.PI / 3;
-  earRight.position.set(1.05, 0.35, 0);
+  const earRight = new THREE.Mesh(earCupGeo, slateTitaniumMat);
+  earRight.position.set(1.06, 0.02, 0);
   headGroup.add(earRight);
+  const earRightRing = new THREE.Mesh(earRingGeo, cyanGlowMat);
+  earRightRing.position.set(1.16, 0.02, 0);
+  headGroup.add(earRightRing);
 
-  const earRightTip = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), emeraldGlowMat);
-  earRightTip.position.set(1.25, 0.5, 0);
-  headGroup.add(earRightTip);
+  // Minimal Sculpted Top Sensor Fin (Replaces cartoon floating halo)
+  const antennaStem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.28, 16), slateTitaniumMat);
+  antennaStem.position.set(0, 0.96, -0.05);
+  headGroup.add(antennaStem);
+  const antennaBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 20), emeraldGlowMat);
+  antennaBeacon.position.set(0, 1.12, -0.05);
+  headGroup.add(antennaBeacon);
 
-  const crownGeo = new THREE.TorusGeometry(0.4, 0.04, 16, 32);
-  const crownMesh = new THREE.Mesh(crownGeo, emeraldGlowMat);
-  crownMesh.rotation.x = Math.PI / 2;
-  crownMesh.position.set(0, 1.05, 0);
-  headGroup.add(crownMesh);
-
+  // ── TORSO & NECK GROUP (Sculpted Tapered Pearl Shell + Titanium Collar) ──
   const bodyGroup = new THREE.Group();
-  bodyGroup.position.set(0, -0.25, 0);
+  bodyGroup.position.set(0, -0.28, 0);
   robotGroup.add(bodyGroup);
 
-  const neckGeo = new THREE.CylinderGeometry(0.35, 0.45, 0.3, 16);
-  const neckMesh = new THREE.Mesh(neckGeo, darkChromeMat);
-  neckMesh.position.set(0, 0.8, 0);
+  const neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.38, 0.34, 24), darkChromeMat);
+  neckMesh.position.set(0, 0.84, 0);
   bodyGroup.add(neckMesh);
 
-  const torsoGeo = new THREE.SphereGeometry(0.9, 32, 32);
-  const torsoMesh = new THREE.Mesh(torsoGeo, whiteArmorMat);
-  torsoMesh.scale.set(1.05, 1.25, 0.95);
+  // Tapered collar ring
+  const collarRing = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.055, 16, 36), slateTitaniumMat);
+  collarRing.rotation.x = Math.PI / 2;
+  collarRing.position.set(0, 0.72, 0);
+  bodyGroup.add(collarRing);
+
+  // Sculpted smooth capsule-like torso
+  const torsoPts = [
+    new THREE.Vector2(0.01, -0.96),
+    new THREE.Vector2(0.42, -0.88),
+    new THREE.Vector2(0.68, -0.52),
+    new THREE.Vector2(0.84, 0.05),
+    new THREE.Vector2(0.82, 0.48),
+    new THREE.Vector2(0.56, 0.74),
+    new THREE.Vector2(0.01, 0.78)
+  ];
+  const torsoGeo = new THREE.LatheGeometry(torsoPts, 48);
+  const torsoMesh = new THREE.Mesh(torsoGeo, pearlCeramicMat);
+  torsoMesh.scale.set(1.02, 1.0, 0.88);
   bodyGroup.add(torsoMesh);
 
-  const chestBadgeGeo = new THREE.CylinderGeometry(0.35, 0.35, 0.08, 32);
+  // Recessed Titanium Chest Core & Viper Emblem
+  const coreHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.40, 0.1, 32), slateTitaniumMat);
+  coreHousing.rotation.x = Math.PI / 2;
+  coreHousing.position.set(0, 0.22, 0.70);
+  bodyGroup.add(coreHousing);
+
+  const chestBadgeGeo = new THREE.CylinderGeometry(0.30, 0.30, 0.06, 32);
   chestBadgeGeo.rotateX(Math.PI / 2);
-  chestBadgeMat = new THREE.MeshBasicMaterial({ map: createChestLogoTexture(), side: THREE.DoubleSide });
+  chestBadgeMat = new THREE.MeshBasicMaterial({ map: createChestLogoTexture(), side: THREE.FrontSide });
   const chestBadgeMesh = new THREE.Mesh(chestBadgeGeo, chestBadgeMat);
-  chestBadgeMesh.position.set(0, 0.2, 0.82);
+  chestBadgeMesh.position.set(0, 0.22, 0.75);
   bodyGroup.add(chestBadgeMesh);
 
-  const coreRingGeo = new THREE.TorusGeometry(0.42, 0.04, 16, 32);
-  const coreRingMesh = new THREE.Mesh(coreRingGeo, orangeGlowMat);
-  coreRingMesh.position.set(0, 0.2, 0.8);
+  const coreRingMesh = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.026, 16, 36), emeraldGlowMat);
+  coreRingMesh.position.set(0, 0.22, 0.75);
   bodyGroup.add(coreRingMesh);
 
-  const shoulderSphereGeo = new THREE.SphereGeometry(0.28, 20, 20);
-  const handSphereGeo = new THREE.SphereGeometry(0.22, 20, 20);
+  // ── ARTICULATED CURVED ARMS (Connected Shoulder -> Upper Arm -> Elbow Ring -> Forearm/Hand) ──
+  function createSculptedArm(side) {
+    const arm = new THREE.Group();
+    arm.position.set(side * 0.96, 0.42, 0.02);
 
-  armLeft = new THREE.Group();
-  armLeft.position.set(-1.25, 0.3, 0);
+    const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 24), slateTitaniumMat);
+    arm.add(shoulder);
+
+    const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.12, 0.46, 20), pearlCeramicMat);
+    upperArm.position.set(side * 0.10, -0.24, 0.05);
+    upperArm.rotation.z = side * 0.28;
+    arm.add(upperArm);
+
+    const elbowJoint = new THREE.Mesh(new THREE.SphereGeometry(0.12, 20, 20), darkChromeMat);
+    elbowJoint.position.set(side * 0.18, -0.46, 0.10);
+    arm.add(elbowJoint);
+
+    const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.09, 0.42, 20), pearlCeramicMat);
+    forearm.position.set(side * 0.16, -0.68, 0.22);
+    forearm.rotation.x = -0.45;
+    forearm.rotation.z = -side * 0.12;
+    arm.add(forearm);
+
+    const handTip = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 20), cyanGlowMat);
+    handTip.position.set(side * 0.14, -0.88, 0.32);
+    arm.add(handTip);
+
+    return arm;
+  }
+
+  armLeft = createSculptedArm(-1);
   bodyGroup.add(armLeft);
 
-  const shLeft = new THREE.Mesh(shoulderSphereGeo, darkChromeMat);
-  armLeft.add(shLeft);
-
-  const handLeft = new THREE.Mesh(handSphereGeo, whiteArmorMat);
-  handLeft.position.set(-0.25, -0.6, 0.2);
-  armLeft.add(handLeft);
-
-  const handLeftNode = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), emeraldGlowMat);
-  handLeftNode.position.set(-0.25, -0.8, 0.2);
-  armLeft.add(handLeftNode);
-
-  armRight = new THREE.Group();
-  armRight.position.set(1.25, 0.3, 0);
+  armRight = createSculptedArm(1);
   bodyGroup.add(armRight);
 
-  const shRight = new THREE.Mesh(shoulderSphereGeo, darkChromeMat);
-  armRight.add(shRight);
-
-  const handRight = new THREE.Mesh(handSphereGeo, whiteArmorMat);
-  handRight.position.set(0.25, -0.6, 0.2);
-  armRight.add(handRight);
-
-  const handRightNode = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), emeraldGlowMat);
-  handRightNode.position.set(0.25, -0.8, 0.2);
-  armRight.add(handRightNode);
-
-  const ring1Geo = new THREE.TorusGeometry(1.05, 0.06, 16, 48);
-  hoverRing1 = new THREE.Mesh(ring1Geo, emeraldGlowMat);
+  // ── SUBTLE HOLOGRAPHIC HOVER THRUSTER RINGS (Refined Cyan & Emerald, No Cartoon Yellow) ──
+  const ring1Geo = new THREE.TorusGeometry(0.76, 0.028, 16, 48);
+  hoverRing1 = new THREE.Mesh(ring1Geo, cyanGlowMat);
   hoverRing1.rotation.x = Math.PI / 2;
-  hoverRing1.position.set(0, -1.3, 0);
+  hoverRing1.position.set(0, -1.32, 0);
   robotGroup.add(hoverRing1);
 
-  const ring2Geo = new THREE.TorusGeometry(1.3, 0.05, 16, 48);
-  hoverRing2 = new THREE.Mesh(ring2Geo, orangeGlowMat);
+  const ring2Geo = new THREE.TorusGeometry(1.02, 0.018, 16, 48);
+  hoverRing2 = new THREE.Mesh(ring2Geo, emeraldGlowMat);
   hoverRing2.rotation.x = Math.PI / 2;
-  hoverRing2.position.set(0, -1.45, 0);
+  hoverRing2.position.set(0, -1.46, 0);
   robotGroup.add(hoverRing2);
 
-  const pCount = 130;
+  // Subtle Ambient Micro-Dust (Refined, not cluttered)
+  const pCount = 45;
   const pGeo = new THREE.BufferGeometry();
   const pPos = new Float32Array(pCount * 3);
   const pCols = new Float32Array(pCount * 3);
-
-  const colors = [new THREE.Color(0x10b981), new THREE.Color(0xff6b00), new THREE.Color(0x38bdf8)];
+  const colors = [new THREE.Color(0x10b981), new THREE.Color(0x38bdf8), new THREE.Color(0xe2e8f0)];
   for (let i = 0; i < pCount; i++) {
-    pPos[i * 3]     = (Math.random() - 0.5) * 5;
-    pPos[i * 3 + 1] = (Math.random() - 0.5) * 4 - 0.5;
-    pPos[i * 3 + 2] = (Math.random() - 0.5) * 4;
-
+    pPos[i * 3]     = (Math.random() - 0.5) * 4.2;
+    pPos[i * 3 + 1] = (Math.random() - 0.5) * 3.6 - 0.3;
+    pPos[i * 3 + 2] = (Math.random() - 0.5) * 3.2;
     const c = colors[Math.floor(Math.random() * colors.length)];
     pCols[i * 3]     = c.r;
     pCols[i * 3 + 1] = c.g;
@@ -1409,25 +1562,25 @@ function init3DAIRobotEngine() {
   }
   pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
   pGeo.setAttribute('color', new THREE.BufferAttribute(pCols, 3));
-
-  const pMat = new THREE.PointsMaterial({ size: 0.08, vertexColors: true, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending });
+  const pMat = new THREE.PointsMaterial({ size: 0.05, vertexColors: true, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending });
   const auraPoints = new THREE.Points(pGeo, pMat);
   robotScene.add(auraPoints);
 
-  const ambLight = new THREE.AmbientLight(0xffffff, 2.0);
-  robotScene.add(ambLight);
+  // Balanced 3-Point Studio Lighting (Sculpted Highlights & Realistic Depth — Zero White Blowout!)
+  const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x0b1224, 0.78);
+  robotScene.add(hemiLight);
 
-  const mainLight = new THREE.DirectionalLight(0xffffff, 2.8);
-  mainLight.position.set(5, 8, 5);
-  robotScene.add(mainLight);
+  const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.35);
+  keyLight.position.set(4.5, 6.5, 6);
+  robotScene.add(keyLight);
 
-  const greenLight = new THREE.PointLight(0x10b981, 4, 10);
-  greenLight.position.set(-3, 2, 3);
-  robotScene.add(greenLight);
+  const rimCyanLight = new THREE.DirectionalLight(0x38bdf8, 0.95);
+  rimCyanLight.position.set(-5, 3, -3);
+  robotScene.add(rimCyanLight);
 
-  const orangeLight = new THREE.PointLight(0xff6b00, 4, 10);
-  orangeLight.position.set(3, -2, 3);
-  robotScene.add(orangeLight);
+  const underGlowLight = new THREE.PointLight(0x10b981, 1.25, 7);
+  underGlowLight.position.set(0, -2.1, 2.2);
+  robotScene.add(underGlowLight);
 
   function updateScrollTransforms() {
     const scrollY = window.scrollY || 0;
