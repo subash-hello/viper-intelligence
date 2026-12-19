@@ -347,80 +347,150 @@ function initMatrixGridCanvas() {
 
   function renderGrid() {
     ctx.clearRect(0, 0, width, height);
-    ctx.font = `600 ${fontPx}px "JetBrains Mono", monospace`;
+
+    // Soft interactive radial lighting spotlight under cursor
+    if (mouse.x > -500 && mouse.y > -500) {
+      const spot = ctx.createRadialGradient(mouse.x, mouse.y, 10, mouse.x, mouse.y, 210);
+      spot.addColorStop(0, 'rgba(16, 185, 129, 0.16)');
+      spot.addColorStop(0.45, 'rgba(56, 189, 248, 0.08)');
+      spot.addColorStop(1, 'rgba(6, 9, 19, 0)');
+      ctx.fillStyle = spot;
+      ctx.fillRect(mouse.x - 210, mouse.y - 210, 420, 420);
+    }
+
+    ctx.font = `700 ${fontPx}px "JetBrains Mono", monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
-    tick += 0.018;
+    tick += 0.022;
+    const activeHeads = [];
 
     for (let c = 0; c < cols; c++) {
       const stream = drops[c];
-      stream.y += stream.speed;
+      stream.y += stream.speed * 1.15;
       if (stream.y - stream.trail > rows + 2) {
-        stream.y = -Math.random() * 10;
-        stream.speed = 0.035 + Math.random() * 0.055;
+        stream.y = -Math.random() * 8;
+        stream.speed = 0.04 + Math.random() * 0.06;
       }
 
       const x = c * colSpacing + colSpacing * 0.5;
       const headRow = Math.floor(stream.y);
 
+      if (headRow >= 0 && headRow < rows) {
+        activeHeads.push({
+          x,
+          y: headRow * rowSpacing + rowSpacing * 0.5,
+          color: stream.isOrangeAccent ? '#ff6b00' : (stream.isViperCol ? '#10b981' : '#38bdf8')
+        });
+      }
+
       for (let r = 0; r < rows; r++) {
         const y = r * rowSpacing + rowSpacing * 0.5;
 
-        // Character: alternating branded "VIPER INTELLIGENCE" & clean binary 0/1
         let ch;
         if (stream.isViperCol) {
           ch = PHRASE[(r + c * 2) % PHRASE.length];
         } else {
-          ch = ((r * 13 + c * 7 + Math.floor(tick * 0.6)) % 2 === 0) ? '0' : '1';
+          ch = ((r * 13 + c * 7 + Math.floor(tick * 0.8)) % 2 === 0) ? '0' : '1';
         }
 
-        // Distance behind the falling comet head
         const distBehind = headRow - r;
         let alpha = 0;
         let colorType = 'ambient';
+        let isHead = false;
 
         if (distBehind === 0) {
-          alpha = 0.85;
+          alpha = 1.0;
+          isHead = true;
           colorType = stream.isOrangeAccent ? 'orange' : (stream.isViperCol ? 'emerald' : 'cyan');
         } else if (distBehind > 0 && distBehind <= stream.trail) {
           const fade = 1 - distBehind / stream.trail;
-          alpha = fade * fade * 0.52;
+          alpha = fade * fade * 0.72;
           colorType = stream.isOrangeAccent ? 'orange' : (stream.isViperCol ? 'emerald' : 'cyan');
         } else {
-          // Subtle ambient binary/brand pulse wave
-          const wave = Math.sin(r * 0.22 - tick * 1.4 + c * 0.14 + stream.phase);
-          if (wave > 0.35) {
-            alpha = (wave - 0.35) * 0.16;
-            colorType = 'ambient';
+          const wave = Math.sin(r * 0.22 - tick * 1.6 + c * 0.14 + stream.phase);
+          if (wave > 0.28) {
+            alpha = (wave - 0.28) * 0.24;
+            colorType = stream.isViperCol ? 'emerald' : 'ambient';
           }
         }
 
-        // Interactive subtle cursor spotlight on desktop
+        // Bright interactive cursor lighting boost
+        let cursorBoost = 0;
         const dx = x - mouse.x;
         const dy = y - mouse.y;
         const distSq = dx * dx + dy * dy;
-        if (distSq < 25600) { // 160px radius
-          const proximity = 1 - Math.sqrt(distSq) / 160;
-          alpha = Math.min(0.92, alpha + proximity * 0.62);
-          colorType = proximity > 0.55 ? 'emerald' : 'cyan';
+        if (distSq < 32400) { // 180px radius
+          cursorBoost = 1 - Math.sqrt(distSq) / 180;
+          alpha = Math.min(1.0, alpha + cursorBoost * 0.82);
+          colorType = cursorBoost > 0.5 ? 'emerald' : 'cyan';
         }
 
-        if (alpha <= 0.02) continue;
+        if (alpha <= 0.03) continue;
 
-        if (colorType === 'orange') {
-          ctx.fillStyle = `rgba(255, 107, 0, ${alpha})`;
-        } else if (colorType === 'emerald') {
-          ctx.fillStyle = `rgba(16, 185, 129, ${alpha})`;
-        } else if (colorType === 'cyan') {
-          ctx.fillStyle = `rgba(56, 189, 248, ${alpha})`;
+        if (isHead) {
+          // Luminous hot-core comet head with neon glow
+          ctx.shadowBlur = 14;
+          if (colorType === 'orange') {
+            ctx.shadowColor = '#ff6b00';
+            ctx.fillStyle = '#ffedd5';
+          } else if (colorType === 'emerald') {
+            ctx.shadowColor = '#10b981';
+            ctx.fillStyle = '#d1fae5';
+          } else {
+            ctx.shadowColor = '#38bdf8';
+            ctx.fillStyle = '#e0f2fe';
+          }
+        } else if (cursorBoost > 0.35) {
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = colorType === 'emerald' ? '#10b981' : '#38bdf8';
+          ctx.fillStyle = colorType === 'emerald'
+            ? `rgba(52, 211, 153, ${alpha})`
+            : `rgba(56, 189, 248, ${alpha})`;
         } else {
-          ctx.fillStyle = `rgba(148, 163, 184, ${alpha})`;
+          ctx.shadowBlur = 0;
+          if (colorType === 'orange') {
+            ctx.fillStyle = `rgba(255, 107, 0, ${alpha})`;
+          } else if (colorType === 'emerald') {
+            ctx.fillStyle = `rgba(16, 185, 129, ${alpha})`;
+          } else if (colorType === 'cyan') {
+            ctx.fillStyle = `rgba(56, 189, 248, ${alpha})`;
+          } else {
+            ctx.fillStyle = `rgba(148, 163, 184, ${alpha})`;
+          }
         }
 
         ctx.fillText(ch, x, y);
       }
     }
+
+    // Subtle electric lightning filaments arcing between nearby falling stream heads
+    ctx.lineWidth = 1.1;
+    for (let i = 0; i < activeHeads.length; i++) {
+      const a = activeHeads[i];
+      for (let j = i + 1; j < activeHeads.length; j++) {
+        const b = activeHeads[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const dSq = dx * dx + dy * dy;
+        if (dSq < 12100 && dSq > 900) { // 30px to 110px
+          const strength = (1 - Math.sqrt(dSq) / 110) * 0.42;
+          const midX = (a.x + b.x) * 0.5 + Math.sin(tick * 6 + i) * 7;
+          const midY = (a.y + b.y) * 0.5 + Math.cos(tick * 6 + j) * 7;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = a.color;
+          ctx.strokeStyle = a.color === '#ff6b00'
+            ? `rgba(255, 107, 0, ${strength})`
+            : (a.color === '#10b981' ? `rgba(16, 185, 129, ${strength})` : `rgba(56, 189, 248, ${strength})`);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(midX, midY);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.shadowBlur = 0;
 
     requestAnimationFrame(renderGrid);
   }
