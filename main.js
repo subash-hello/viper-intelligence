@@ -283,100 +283,144 @@ function drawVectorTridentLogo(ctx, cx, cy, scale, color) {
 }
 
 // ============================================
-// 1. VIPER INTELLIGENCE BRANDED CYBER MATRIX GRID
+// 1. REFINED VIPER INTELLIGENCE & BINARY MATRIX STREAM (RETINA + CURSOR GLOW)
 // ============================================
 function initMatrixGridCanvas() {
   const canvas = document.getElementById('matrix-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
 
-  let width = canvas.width = window.innerWidth;
-  let height = canvas.height = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let width = window.innerWidth;
+  let height = window.innerHeight;
 
   const fontPx = 13;
-  const colSpacing = 22;
-  const rowSpacing = 20;
+  const colSpacing = 28;
+  const rowSpacing = 26;
+  const PHRASE = "VIPER·INTELLIGENCE·0101·";
 
-  let cols = Math.floor(width / colSpacing);
-  let rows = Math.floor(height / rowSpacing);
+  let cols = 0;
+  let rows = 0;
+  let drops = [];
+  let mouse = { x: -9999, y: -9999 };
 
-  const PHRASE = "VIPER INTELLIGENCE ";
+  function resizeCanvas() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  let grid = [];
-  function createGrid() {
-    cols = Math.floor(width / colSpacing);
-    rows = Math.floor(height / rowSpacing);
-    grid = [];
-    for (let r = 0; r < rows; r++) {
-      let row = [];
-      for (let c = 0; c < cols; c++) {
-        // Sequentially spell out VIPER INTELLIGENCE across the entire grid
-        const charIdx = (r * 7 + c) % PHRASE.length;
-        const letter = PHRASE[charIdx] === ' ' ? '·' : PHRASE[charIdx];
-        row.push({
-          val: letter,
-          bright: Math.random() < 0.08 ? 0.95 : (Math.random() < 0.22 ? 0.4 : 0.12),
-          isViper: (letter === 'V' || letter === 'I' || letter === 'P' || letter === 'E' || letter === 'R')
-        });
-      }
-      grid.push(row);
+    cols = Math.ceil(width / colSpacing);
+    rows = Math.ceil(height / rowSpacing);
+    drops = [];
+    for (let c = 0; c < cols; c++) {
+      // Staggered vertical streams: ~45% active binary/brand streams for clean breathing room
+      const isViperCol = c % 3 === 0;
+      const isOrangeAccent = c % 9 === 0;
+      drops.push({
+        y: Math.random() * rows * 1.4 - rows * 0.4,
+        speed: 0.035 + Math.random() * 0.055,
+        trail: 6 + Math.floor(Math.random() * 9),
+        isViperCol,
+        isOrangeAccent,
+        phase: Math.random() * Math.PI * 2
+      });
     }
   }
 
-  createGrid();
-
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    createGrid();
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  }, { passive: true });
+  window.addEventListener('mouseleave', () => {
+    mouse.x = -9999;
+    mouse.y = -9999;
   });
 
-  let waveOffset = 0;
+  let tick = 0;
 
   function renderGrid() {
     ctx.clearRect(0, 0, width, height);
-    ctx.font = `bold ${fontPx}px "JetBrains Mono", monospace`;
+    ctx.font = `600 ${fontPx}px "JetBrains Mono", monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
 
-    waveOffset += 0.035;
+    tick += 0.018;
 
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const cell = grid[r][c];
+    for (let c = 0; c < cols; c++) {
+      const stream = drops[c];
+      stream.y += stream.speed;
+      if (stream.y - stream.trail > rows + 2) {
+        stream.y = -Math.random() * 10;
+        stream.speed = 0.035 + Math.random() * 0.055;
+      }
 
-        // Random subtle pulse
-        if (Math.random() < 0.008) {
-          cell.bright = Math.random() < 0.12 ? 0.95 : 0.2;
-        }
+      const x = c * colSpacing + colSpacing * 0.5;
+      const headRow = Math.floor(stream.y);
 
-        const x = c * colSpacing + 10;
-        const y = r * rowSpacing + 16;
+      for (let r = 0; r < rows; r++) {
+        const y = r * rowSpacing + rowSpacing * 0.5;
 
-        // Diagonal cyber energy wave flowing through the letters
-        const wave = Math.sin((r * 0.25) - waveOffset + (c * 0.08));
-        const finalBright = Math.min(1, Math.max(0.12, cell.bright + (wave > 0.72 ? 0.6 : 0)));
-
-        if (finalBright > 0.65) {
-          if (cell.isViper) {
-            ctx.fillStyle = `rgba(255, 107, 0, ${finalBright * 0.55})`; // Subtle Orange for VIPER
-            ctx.shadowColor = '#ff6b00';
-            ctx.shadowBlur = 4;
-          } else {
-            ctx.fillStyle = `rgba(16, 185, 129, ${finalBright * 0.55})`; // Subtle Emerald
-            ctx.shadowColor = '#10b981';
-            ctx.shadowBlur = 4;
-          }
-        } else if (finalBright > 0.25) {
-          ctx.fillStyle = `rgba(56, 189, 248, ${finalBright * 0.5})`; // Electric Cyan
-          ctx.shadowBlur = 0;
+        // Character: alternating branded "VIPER INTELLIGENCE" & clean binary 0/1
+        let ch;
+        if (stream.isViperCol) {
+          ch = PHRASE[(r + c * 2) % PHRASE.length];
         } else {
-          ctx.fillStyle = `rgba(255, 255, 255, ${finalBright * 0.25})`; // Muted Ambient
-          ctx.shadowBlur = 0;
+          ch = ((r * 13 + c * 7 + Math.floor(tick * 0.6)) % 2 === 0) ? '0' : '1';
         }
 
-        ctx.fillText(cell.val, x, y);
+        // Distance behind the falling comet head
+        const distBehind = headRow - r;
+        let alpha = 0;
+        let colorType = 'ambient';
+
+        if (distBehind === 0) {
+          alpha = 0.85;
+          colorType = stream.isOrangeAccent ? 'orange' : (stream.isViperCol ? 'emerald' : 'cyan');
+        } else if (distBehind > 0 && distBehind <= stream.trail) {
+          const fade = 1 - distBehind / stream.trail;
+          alpha = fade * fade * 0.52;
+          colorType = stream.isOrangeAccent ? 'orange' : (stream.isViperCol ? 'emerald' : 'cyan');
+        } else {
+          // Subtle ambient binary/brand pulse wave
+          const wave = Math.sin(r * 0.22 - tick * 1.4 + c * 0.14 + stream.phase);
+          if (wave > 0.35) {
+            alpha = (wave - 0.35) * 0.16;
+            colorType = 'ambient';
+          }
+        }
+
+        // Interactive subtle cursor spotlight on desktop
+        const dx = x - mouse.x;
+        const dy = y - mouse.y;
+        const distSq = dx * dx + dy * dy;
+        if (distSq < 25600) { // 160px radius
+          const proximity = 1 - Math.sqrt(distSq) / 160;
+          alpha = Math.min(0.92, alpha + proximity * 0.62);
+          colorType = proximity > 0.55 ? 'emerald' : 'cyan';
+        }
+
+        if (alpha <= 0.02) continue;
+
+        if (colorType === 'orange') {
+          ctx.fillStyle = `rgba(255, 107, 0, ${alpha})`;
+        } else if (colorType === 'emerald') {
+          ctx.fillStyle = `rgba(16, 185, 129, ${alpha})`;
+        } else if (colorType === 'cyan') {
+          ctx.fillStyle = `rgba(56, 189, 248, ${alpha})`;
+        } else {
+          ctx.fillStyle = `rgba(148, 163, 184, ${alpha})`;
+        }
+
+        ctx.fillText(ch, x, y);
       }
     }
-    ctx.shadowBlur = 0;
 
     requestAnimationFrame(renderGrid);
   }

@@ -7228,7 +7228,7 @@ body.dark-semester-theme {
 
 /* 1. BACKGROUND NOISE REMOVAL BEHIND ALL HEADINGS & CRISP SECTION SURFACES */
 #matrix-canvas {
-  opacity: 0.06 !important;
+  opacity: 0.22 !important;
 }
 
 .section-header,
