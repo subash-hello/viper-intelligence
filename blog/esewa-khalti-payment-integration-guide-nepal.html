@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eSewa & Khalti Payment Integration Guide for Nepal | Viper Intelligence</title>
+  <meta name="description" content="Step-by-step guide to integrating eSewa ePay v2 and Khalti payment gateways in Nepali websites & apps: merchant docs, security & testing. +977 9763876490.">
+  <link rel="canonical" href="https://viperintelligence.com.np/blog/esewa-khalti-payment-integration-guide-nepal">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#060913">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Viper Intelligence">
+  <meta property="og:title" content="eSewa & Khalti Payment Integration Guide for Nepal | Viper Intelligence">
+  <meta property="og:description" content="Step-by-step guide to integrating eSewa ePay v2 and Khalti payment gateways in Nepali websites & apps: merchant docs, security & testing. +977 9763876490.">
+  <meta property="og:url" content="https://viperintelligence.com.np/blog/esewa-khalti-payment-integration-guide-nepal">
+  <meta property="og:image" content="https://viperintelligence.com.np/assets/og-cover.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="eSewa & Khalti Payment Integration Guide for Nepal | Viper Intelligence">
+  <meta name="twitter:description" content="Step-by-step guide to integrating eSewa ePay v2 and Khalti payment gateways in Nepali websites & apps: merchant docs, security & testing. +977 9763876490.">
+  <meta name="twitter:image" content="https://viperintelligence.com.np/assets/og-cover.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=6.0">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "ProfessionalService",
+    "LocalBusiness"
+  ],
+  "@id": "https://viperintelligence.com.np/#organization",
+  "name": "Viper Intelligence Private Limited Company",
+  "url": "https://viperintelligence.com.np",
+  "logo": "https://viperintelligence.com.np/assets/viper_trident_transparent.webp",
+  "telephone": "+977-9763876490",
+  "email": "info@viperintelligence.com.np",
+  "priceRange": "Rs 10,000 - Rs 50,000+",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Kohalpur-11",
+    "addressLocality": "Kohalpur",
+    "addressRegion": "Banke, Lumbini Province",
+    "postalCode": "21904",
+    "addressCountry": "NP"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://viperintelligence.com.np/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://viperintelligence.com.np/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "eSewa and Khalti Payment Integration Guide for Nepali Businesses",
+      "item": "https://viperintelligence.com.np/blog/esewa-khalti-payment-integration-guide-nepal"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "eSewa and Khalti Payment Integration Guide for Nepali Businesses",
+  "description": "Step-by-step guide to integrating eSewa ePay v2 and Khalti payment gateways in Nepali websites & apps: merchant docs, security & testing. +977 9763876490.",
+  "url": "https://viperintelligence.com.np/blog/esewa-khalti-payment-integration-guide-nepal",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "wordCount": 835,
+  "image": "https://viperintelligence.com.np/assets/og-cover.webp",
+  "author": {
+    "@type": "Organization",
+    "name": "Viper Intelligence Private Limited Company",
+    "url": "https://viperintelligence.com.np"
+  },
+  "publisher": {
+    "@id": "https://viperintelligence.com.np/#organization"
+  }
+}
+  </script>
+</head>
+<body class="dark-semester-theme">
+  <canvas id="matrix-canvas"></canvas>
+  <div class="background-watermark">
+    <img src="/assets/viper_trident_transparent.webp" alt="Viper Intelligence Watermark" class="watermark-logo-img" loading="lazy" decoding="async">
+  </div>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-logo">
+        <div class="logo-icon-wrap">
+          <img src="/assets/viper_trident_transparent.webp" alt="Viper Intelligence Logo" class="brand-logo-img" width="44" height="44">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">VIPER</span>
+          <span class="brand-sub">INTELLIGENCE</span>
+        </div>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="/" class="nav-item">Home</a>
+        <a href="/about" class="nav-item">About</a>
+        <a href="/projects" class="nav-item">Projects</a>
+        <a href="/services" class="nav-item">Services</a>
+        <a href="/pricing" class="nav-item">Pricing</a>
+        <a href="/blog" class="nav-item active">Blog</a>
+        <a href="/contact" class="nav-item">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://wa.me/9779763876490?text=Hi%20Viper%20Intelligence%2C%20I%20read%20your%20blog%20and%20want%20to%20discuss%20a%20project." class="btn-whatsapp-nav" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span></a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <article class="blog-article-wrap">
+      <nav class="seo-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span> <a href="/blog">Blog</a> <span>/</span> <span>ENGINEERING GUIDE</span>
+      </nav>
+      <h1 class="seo-hero-title" style="font-size:clamp(1.85rem,4.4vw,2.8rem);">eSewa and Khalti Payment Integration Guide for Nepali Businesses</h1>
+      <div class="blog-meta-bar">
+        <span>ENGINEERING GUIDE</span>
+        <span>Published 2026-12-20</span>
+        <span>7 min read (835 words)</span>
+        <span>By Viper Intelligence &bull; Kohalpur-11, Banke</span>
+      </div>
+      <div class="blog-prose">
+<h2>Why Local Digital Payments Are Essential in Nepal</h2>
+<p>For any online business in Nepal — whether you run an EdTech platform, a clinic appointment portal, an e-commerce store, or a hospitality booking site — forcing customers to manually take screenshots of bank transfers slows down sales and creates accounting headaches. Integrating <strong>eSewa</strong> and <strong>Khalti</strong> directly into your checkout lets Nepali customers pay in seconds from their phones while automatically updating your order status.</p>
+<p>At <a href="/">Viper Intelligence Private Limited Company</a> in Kohalpur-11, Banke, we integrate Nepali payment gateways into custom <a href="/web-development-nepal">web applications</a> and <a href="/app-development-nepal">mobile apps</a>. Here is a practical guide to getting both gateways live smoothly and securely.</p>
+
+<h2>Step 1: Prepare Your Merchant Documents First</h2>
+<p>Before writing integration code, apply for merchant accounts with eSewa and Khalti early — approval typically takes 3 to 7 working days. Both providers generally require:</p>
+<ul>
+  <li>Company Registration Certificate (OCR / Gharelu / Municipality registration)</li>
+  <li>PAN or VAT Registration Certificate</li>
+  <li>Company bank account details (for automated settlement payouts)</li>
+  <li>Authorized signatory citizenship copy and company stamp/letterhead</li>
+  <li>A live website URL with clear <a href="/privacy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and refund/cancellation terms</li>
+</ul>
+
+<h2>Step 2: Understand the Modern Payment Flow (eSewa ePay v2 &amp; Khalti ePayment v2)</h2>
+<h3>eSewa ePay v2 Architecture</h3>
+<p>eSewa's modern v2 API uses HMAC-SHA256 cryptographic signatures to prevent amount tampering in the browser. The clean production flow works like this:</p>
+<ol>
+  <li>Your backend server creates a pending order record with a unique <code>transaction_uuid</code> and computes the HMAC-SHA256 signature using your secret key (never exposed to frontend JavaScript).</li>
+  <li>Your frontend submits the signed form payload to eSewa's checkout endpoint.</li>
+  <li>After the customer authorizes payment in eSewa, eSewa redirects back to your <code>success_url</code> with a Base64-encoded response payload.</li>
+  <li><strong>Critical security step:</strong> Your backend decodes the payload, verifies the signature, and calls eSewa's server-to-server Status Check API to confirm <code>COMPLETE</code> status and verify the exact NPR amount before marking the order paid.</li>
+</ol>
+
+<h3>Khalti ePayment v2 Architecture</h3>
+<p>Khalti's v2 API follows a clean server-initiated flow that supports Khalti wallets, mobile banking, eBanking, and SCT/ConnectIPS:</p>
+<ol>
+  <li>Your backend sends a <code>POST</code> request to Khalti's <code>/epayment/initiate/</code> endpoint with your secret key in the <code>Authorization</code> header, the amount in <strong>paisa</strong> (e.g., Rs 1,000 = <code>100000</code> paisa), and your <code>return_url</code>.</li>
+  <li>Khalti returns a <code>pidx</code> identifier and a hosted <code>payment_url</code>. You redirect the user to that URL.</li>
+  <li>When the customer returns to your <code>return_url</code>, your backend calls Khalti's <code>/epayment/lookup/</code> API with the <code>pidx</code> to independently verify that status is <code>Completed</code> and the paid amount matches your database order.</li>
+</ol>
+
+<h2>Step 3: Common Security Mistakes to Avoid</h2>
+<p>During our <a href="/cyber-security-nepal">Cyber Security</a> audits for Nepali websites, these are the four most frequent payment bugs we catch and fix:</p>
+<ul>
+  <li><strong>Trusting browser query parameters alone:</strong> Never mark an order paid just because a user landed on <code>/payment-success</code>. Always verify server-to-server via the gateway's lookup/status API.</li>
+  <li><strong>Exposing secret keys in frontend bundles:</strong> Keep eSewa secret keys and Khalti live secret keys strictly in server environment variables.</li>
+  <li><strong>Missing idempotency checks:</strong> Guard your verification endpoint so refreshing the success page cannot credit a user's wallet or course twice for the same <code>transaction_uuid</code> or <code>pidx</code>.</li>
+  <li><strong>Ignoring failed/abandoned states:</strong> Log pending, canceled, and expired transactions cleanly so your support team can help customers quickly on WhatsApp.</li>
+</ul>
+
+<h2>Step 4: Sandbox Testing Before Going Live</h2>
+<p>Both eSewa and Khalti provide dedicated UAT/sandbox credentials and test wallet numbers. Always test at least five scenarios before switching to live keys: successful payment, user-canceled payment, mismatched amount rejection, duplicate callback handling, and slow 4G mobile redirect recovery.</p>
+
+<h2>Choosing Between eSewa, Khalti, and Fonepay QR for Your Business</h2>
+<p>Most Nepali businesses see the highest checkout completion rates when they offer both eSewa and Khalti side by side, plus an optional Fonepay QR fallback for mobile banking users. Each option serves a slightly different customer habit across Kathmandu, Pokhara, Nepalgunj, and Kohalpur:</p>
+<ul>
+  <li><strong>eSewa:</strong> Widely adopted across everyday retail, bus tickets, education portals, and local services nationwide — essential for B2C websites targeting students and families.</li>
+  <li><strong>Khalti:</strong> Clean developer APIs with built-in support for Khalti wallets, ConnectIPS, and major Nepali mobile banking apps in a single checkout flow.</li>
+  <li><strong>Fonepay QR / Direct Bank Transfer:</strong> Ideal for higher-ticket B2B invoices (Rs 30,000+) where corporate buyers prefer direct bank-to-bank settlement without wallet load limits.</li>
+</ul>
+<h3>Production Go-Live Checklist for Nepali Payment Gateways</h3>
+<ol>
+  <li>Confirm HTTPS/TLS is enforced on all checkout and callback URLs so payment tokens are never transmitted over unencrypted HTTP.</li>
+  <li>Store every transaction UUID, pidx, verified NPR amount, and timestamp in your database for clean VAT/PAN accounting reconciliation.</li>
+  <li>Send an automated confirmation receipt (via email or WhatsApp summary) immediately after server-side verification succeeds.</li>
+  <li>Keep your merchant settlement contact details updated with your bank so daily payouts arrive without delay.</li>
+</ol>
+
+<h2>Need Help Integrating eSewa or Khalti Into Your Platform?</h2>
+<p>If you want rock-solid eSewa, Khalti, or Fonepay integration built cleanly into your website or mobile app, check our <a href="/services">Services &amp; Cost Calculator</a> or message Viper Intelligence Private Limited Company on WhatsApp at <a href="https://wa.me/9779763876490" target="_blank" rel="noopener">+977 9763876490</a>. We serve businesses in <a href="/website-company-kohalpur">Kohalpur</a>, <a href="/website-company-nepalgunj">Nepalgunj</a>, and across Nepal.</p>
+      </div>
+      <div class="seo-card" style="margin-top:28px;text-align:center;">
+        <h2>Have a Project in Mind?</h2>
+        <p style="margin-bottom:18px;">Get a fixed-scope NPR quote from Viper Intelligence Private Limited Company within 24 hours.</p>
+        <div class="seo-cta-row" style="justify-content:center;">
+          <a href="https://wa.me/9779763876490?text=Hi%20Subash%2C%20I%20read%20your%20blog%20post%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn-whatsapp-hero"><span>WhatsApp +977 9763876490 &rarr;</span></a>
+          <a href="/blog" class="btn-primary-orange"><span>&larr; All Blog Articles</span></a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col footer-brand-col">
+        <a href="/" class="brand-logo footer-brand-logo">
+          <div class="logo-icon-wrap footer-logo-wrap">
+            <img src="/assets/viper_trident_transparent.webp" alt="Viper Intelligence Private Limited Company Logo" class="brand-logo-img" loading="lazy" decoding="async" width="44" height="44">
+          </div>
+          <div class="brand-text footer-brand-text">
+            <span class="brand-name footer-brand-title">VIPER</span>
+            <span class="brand-sub footer-brand-sub">INTELLIGENCE</span>
+          </div>
+        </a>
+        <p class="footer-tagline"><strong>Viper Intelligence Private Limited Company</strong><br>Kohalpur-11, Banke, Nepal &mdash; Serving Kohalpur, Nepalgunj &amp; Nepal.</p>
+        <div class="footer-contact-pills">
+          <a href="https://wa.me/9779763876490" target="_blank" rel="noopener" class="footer-pill-item"><span>+977 9763876490 (WhatsApp)</span></a>
+          <a href="mailto:info@viperintelligence.com.np" class="footer-pill-item"><span>info@viperintelligence.com.np</span></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-title">Services</h4>
+        <ul class="footer-links-list">
+          <li><a href="/web-development-nepal"><span>&rsaquo;</span> Web Development Nepal</a></li>
+          <li><a href="/app-development-nepal"><span>&rsaquo;</span> App Development Nepal</a></li>
+          <li><a href="/ai-solutions-nepal"><span>&rsaquo;</span> AI Systems &amp; Automation</a></li>
+          <li><a href="/branding-design-nepal"><span>&rsaquo;</span> Branding &amp; 3D Design</a></li>
+          <li><a href="/digital-marketing-nepalgunj"><span>&rsaquo;</span> Digital Marketing Nepalgunj</a></li>
+          <li><a href="/cyber-security-nepal"><span>&rsaquo;</span> Cyber Security Nepal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-title">Locations &amp; Links</h4>
+        <ul class="footer-links-list">
+          <li><a href="/website-company-kohalpur"><span>&rsaquo;</span> Website Company Kohalpur</a></li>
+          <li><a href="/website-company-nepalgunj"><span>&rsaquo;</span> Website Company Nepalgunj</a></li>
+          <li><a href="/projects"><span>&rsaquo;</span> Our Live Projects</a></li>
+          <li><a href="/pricing"><span>&rsaquo;</span> Website Cost in Nepal</a></li>
+          <li><a href="/blog"><span>&rsaquo;</span> Engineering Blog</a></li>
+          <li><a href="/sitemap.xml"><span>&rsaquo;</span> XML Sitemap</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-newsletter-col">
+        <h4 class="footer-title">Company</h4>
+        <ul class="footer-links-list" style="margin-bottom: 16px;">
+          <li><a href="/about"><span>&rsaquo;</span> About Viper Intelligence</a></li>
+          <li><a href="/services"><span>&rsaquo;</span> All Services</a></li>
+          <li><a href="/contact"><span>&rsaquo;</span> Contact Us</a></li>
+        </ul>
+        <div class="footer-founders-badge"><span>Founders: Subash Bhandari &amp; Rohan Aacharya &bull; Kohalpur-11, Banke</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <div class="footer-bottom-container">
+        <p>&copy; 2026 <strong>Viper Intelligence Private Limited Company</strong> &bull; Kohalpur-11, Banke, Nepal.</p>
+        <div class="footer-legal-links">
+          <a href="/privacy">Privacy Policy</a><span class="dot-sep">&bull;</span>
+          <a href="/terms">Terms of Service</a><span class="dot-sep">&bull;</span>
+          <a href="/sitemap.xml">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script defer src="/main.js?v=6.0"></script>
+</body>
+</html>

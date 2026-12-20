@@ -1992,7 +1992,7 @@ function init3DCardParallaxEngine() {
 const SERVICES_MODAL_DATA = [
   {
     id: 0, title: 'Web Development', category: '01 / FULL-STACK WEB', icon: '</>',
-    image: 'assets/cafe.jpg',
+    image: '/assets/cafe.webp',
     example: 'Live Work: Crafted Coffee & Magic Moment Digital Menu',
     bestFor: 'Startups, clinics, restaurants, and businesses that want a fast, custom website or full-stack web portal with zero bloated templates.',
     timeline: '1–3 Weeks • Starting Rs 10,000',
@@ -2002,7 +2002,7 @@ const SERVICES_MODAL_DATA = [
   },
   {
     id: 1, title: '3D Design & WebGL', category: '02 / 3D STUDIO', icon: '3D',
-    image: 'assets/project6.jpg',
+    image: '/assets/project6.webp',
     example: 'Live Work: Interactive 3D Hero Scenes & Product Models',
     bestFor: 'Brands, real estate, and product launches looking to stand out with interactive 3D visuals that run smoothly right in the browser.',
     timeline: '1–2 Weeks • Custom / Add-on Rs 8,000+',
@@ -2012,7 +2012,7 @@ const SERVICES_MODAL_DATA = [
   },
   {
     id: 2, title: 'AI Consultant', category: '03 / AI ADVISORY & SYSTEMS', icon: 'AI',
-    image: 'assets/master_pte.png',
+    image: '/assets/master_pte.webp',
     example: 'Live Work: Master PTE AI & Master IELTS AI Platforms',
     bestFor: 'Institutes, SaaS founders, and businesses automating customer support, AI tutoring, exam grading, or internal document workflows.',
     timeline: '2–4 Weeks • Custom / Add-on Rs 9,000+',
@@ -2022,7 +2022,7 @@ const SERVICES_MODAL_DATA = [
   },
   {
     id: 3, title: 'App Development', category: '04 / MOBILE APPS', icon: 'APP',
-    image: 'assets/project2.jpg',
+    image: '/assets/project2.webp',
     example: 'Capability: Cross-Platform iOS & Android Mobile Suites',
     bestFor: 'Growing businesses launching customer-facing iOS & Android apps with bookings, local payments, push alerts, and offline caching.',
     timeline: '3–5 Weeks • Starting Rs 22,000',
@@ -2032,7 +2032,7 @@ const SERVICES_MODAL_DATA = [
   },
   {
     id: 4, title: 'Branding & UI Design', category: '05 / DESIGN SYSTEMS', icon: 'UI',
-    image: 'assets/dental.jpg',
+    image: '/assets/dental.webp',
     example: 'Live Work: Angel Family Dentistry & Studio Brand Kits',
     bestFor: 'New ventures or rebrands that need a sharp visual identity, memorable logo, clickable Figma prototypes, and a consistent UI system.',
     timeline: '1–2 Weeks • Starting Rs 10,000',
@@ -2042,7 +2042,7 @@ const SERVICES_MODAL_DATA = [
   },
   {
     id: 5, title: 'Digital Marketing & SEO', category: '06 / GROWTH', icon: 'SEO',
-    image: 'assets/master_ielts.jpg',
+    image: '/assets/master_ielts.webp',
     example: 'Capability: Technical SEO & Lead Generation Funnels',
     bestFor: 'Local and global businesses wanting higher Google rankings, targeted ad campaigns, and steady WhatsApp & website inquiries.',
     timeline: 'Monthly Retainer • Custom Growth Plan',
@@ -2614,7 +2614,7 @@ function initConsultationPortal() {
       if (serviceSelect) serviceSelect.value = 'Full-Stack Web Application';
     } else if (planParam === 'enterprise') {
       if (budgetSelect) budgetSelect.value = 'Rs 50,000 - Rs 100,000';
-      if (serviceSelect) serviceSelect.value = 'Enterprise Cloud & DevOps';
+      if (serviceSelect) serviceSelect.value = 'AI Consultant & Custom Automation';
     }
   }
 
@@ -2749,7 +2749,7 @@ function initDeveloperWorkbench() {
       lines: [
         { text: '📦 FRONTEND: Next.js 15 (App Router, Server Actions, React 19)', cls: 't-cyan', delay: 150 },
         { text: '🎮 GRAPHICS: Three.js r128 WebGL + GLSL custom fragment shaders', cls: 't-cyan', delay: 300 },
-        { text: '⚡ BACKEND: Cloudflare Workers + Node.js 22 LTS microservices', cls: 't-cyan', delay: 450 },
+        { text: '⚡ BACKEND: Serverless Edge Workers + Node.js 22 LTS APIs', cls: 't-cyan', delay: 450 },
         { text: '🗄️ PERSISTENCE: Neon Serverless PostgreSQL + Redis Cache Cluster (Upstash)', cls: 't-cyan', delay: 600 },
         { text: '🛡️ SECURITY & WAF: Strict CSP Level 3 + TLS 1.3 + Zero-Trust DDOS shield', cls: 't-success', delay: 750 }
       ]
@@ -2760,7 +2760,7 @@ function initDeveloperWorkbench() {
         { text: '👤 SUBASH BHANDARI — Lead System Architect & Full-Stack Engineer', cls: 't-cyan', delay: 180 },
         { text: '   Specialty: Distributed Edge Systems, Next.js Architecture, High-Concurrency APIs', delay: 320 },
         { text: '👤 ROHAN AACHARYA — Core Infrastructure Engineer & Graphics Specialist', cls: 't-cyan', delay: 460 },
-        { text: '   Specialty: 3D Three.js WebGL Shaders, Cloud Reliability, Performance Optimization', delay: 600 },
+        { text: '   Specialty: 3D Three.js WebGL Shaders, AI Systems, Performance Optimization', delay: 600 },
         { text: '💬 Direct WhatsApp Engineering Dispatch: +977 9763876490 (Zero Junior Middlemen)', cls: 't-success', delay: 750 }
       ]
     }
@@ -2866,7 +2866,7 @@ const ARCHITECTURE_DATA = {
       { label: 'API Response Profile', val: 'Low-Latency Edge' },
       { label: 'Scaling Architecture', val: 'Auto-Scaling' },
       { label: 'Database Connection Pooling', val: 'Pooled Postgres' },
-      { label: 'Cloud Reliability', val: 'High-Availability' }
+      { label: 'System Reliability', val: 'High-Availability' }
     ],
     code: `<span class="c-comment">// High-concurrency cluster worker</span>
 <span class="c-keyword">import</span> { <span class="c-type">EdgeWorkerPool</span> } <span class="c-keyword">from</span> <span class="c-str">'@viper/concurrency'</span>;
@@ -3111,21 +3111,15 @@ function initLegalNavigationSpy() {
   cards.forEach(card => observer.observe(card));
 }
 
-// Initialize everything on DOM Content Loaded
+// Initialize everything on DOM Content Loaded (Core Web Vitals optimized)
 document.addEventListener('DOMContentLoaded', () => {
   initSitePreloaderEngine();
-  initMatrixGridCanvas();
-  init3DTechCubeEngine();
-  init3DAIRobotEngine();
-  initLiveChatbotEngine();
-  init3DCardParallaxEngine();
-  initModalHandlers();
-  initStatsCounter();
-  initTypewriter();
-  initHeroHeadlineMotion();
   initNavbarScroll();
-  initFormHandlers();
   initMobileMenu();
+  initHeroHeadlineMotion();
+  initTypewriter();
+  initModalHandlers();
+  initFormHandlers();
   initCostCalculator();
   initProjectFilter();
   initFaqAccordion();
@@ -3134,4 +3128,37 @@ document.addEventListener('DOMContentLoaded', () => {
   initArchitectureInspector();
   initWhatsAppBookingModal();
   initLegalNavigationSpy();
+  initLiveChatbotEngine();
+  initStatsCounter();
+  init3DCardParallaxEngine();
+
+  // Defer background matrix & 3D cube slightly so Hero H1 paints first (fast LCP)
+  const scheduleVisuals = window.requestIdleCallback || ((cb) => setTimeout(cb, 60));
+  scheduleVisuals(() => {
+    initMatrixGridCanvas();
+    const cubeEl = document.getElementById('hero-cube-container');
+    if (cubeEl && 'IntersectionObserver' in window) {
+      const cubeObs = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          cubeObs.disconnect();
+          init3DTechCubeEngine();
+        }
+      }, { rootMargin: '200px' });
+      cubeObs.observe(cubeEl);
+    } else {
+      init3DTechCubeEngine();
+    }
+  });
+
+  // Lazy-initialize heavy 3D Robot WebGL context only when user opens VIPER AI
+  let robotInitialized = false;
+  const reopenBtn = document.getElementById('reopen-bot-btn');
+  if (reopenBtn) {
+    reopenBtn.addEventListener('click', () => {
+      if (!robotInitialized) {
+        robotInitialized = true;
+        init3DAIRobotEngine();
+      }
+    });
+  }
 });

@@ -1173,19 +1173,19 @@ body.dark-semester-theme {
 }
 
 .ielts-bg {
-  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.2) 0%, rgba(6, 9, 19, 0.85) 100%), url('assets/master_ielts.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.2) 0%, rgba(6, 9, 19, 0.85) 100%), url('/assets/master_ielts.webp');
   background-size: cover;
   background-position: center top;
 }
 
 .cafe-bg {
-  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.2) 0%, rgba(6, 9, 19, 0.85) 100%), url('assets/cafe.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.2) 0%, rgba(6, 9, 19, 0.85) 100%), url('/assets/cafe.webp');
   background-size: cover;
   background-position: center top;
 }
 
 .dental-bg {
-  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.2) 0%, rgba(6, 9, 19, 0.85) 100%), url('assets/dental.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.2) 0%, rgba(6, 9, 19, 0.85) 100%), url('/assets/dental.webp');
   background-size: cover;
   background-position: center top;
 }
@@ -7667,19 +7667,19 @@ p,
 }
 
 .ielts-bg {
-  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.08) 0%, rgba(6, 9, 19, 0.35) 60%, rgba(8, 12, 24, 0.92) 100%), url('assets/master_ielts.jpg') !important;
+  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.08) 0%, rgba(6, 9, 19, 0.35) 60%, rgba(8, 12, 24, 0.92) 100%), url('/assets/master_ielts.webp') !important;
   background-position: center 22% !important;
   background-size: cover !important;
 }
 
 .cafe-bg {
-  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.08) 0%, rgba(6, 9, 19, 0.35) 60%, rgba(8, 12, 24, 0.92) 100%), url('assets/cafe.jpg') !important;
+  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.08) 0%, rgba(6, 9, 19, 0.35) 60%, rgba(8, 12, 24, 0.92) 100%), url('/assets/cafe.webp') !important;
   background-position: center 22% !important;
   background-size: cover !important;
 }
 
 .dental-bg {
-  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.08) 0%, rgba(6, 9, 19, 0.35) 60%, rgba(8, 12, 24, 0.92) 100%), url('assets/dental.jpg') !important;
+  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.08) 0%, rgba(6, 9, 19, 0.35) 60%, rgba(8, 12, 24, 0.92) 100%), url('/assets/dental.webp') !important;
   background-position: center 22% !important;
   background-size: cover !important;
 }
@@ -7914,13 +7914,13 @@ p,
 
 /* Master PTE AI & Magic Moments Restro Live Screenshot Previews */
 .pte-bg {
-  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.04) 0%, rgba(6, 9, 19, 0.25) 60%, rgba(8, 12, 24, 0.9) 100%), url('assets/master_pte.png') !important;
+  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.04) 0%, rgba(6, 9, 19, 0.25) 60%, rgba(8, 12, 24, 0.9) 100%), url('/assets/master_pte.webp') !important;
   background-position: center top !important;
   background-size: cover !important;
 }
 
 .magic-moments-bg {
-  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.04) 0%, rgba(6, 9, 19, 0.28) 60%, rgba(8, 12, 24, 0.92) 100%), url('assets/magic_moments.png') !important;
+  background-image: linear-gradient(180deg, rgba(6, 9, 19, 0.04) 0%, rgba(6, 9, 19, 0.28) 60%, rgba(8, 12, 24, 0.92) 100%), url('/assets/magic_moments.webp') !important;
   background-position: center top !important;
   background-size: cover !important;
 }
@@ -8289,6 +8289,259 @@ p,
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   SEO SERVICE LANDING, LOCATION & BLOG LAYOUTS (NATIVE STUDIO DESIGN SYSTEM)
+   ========================================================================== */
+.seo-hero-section {
+  position: relative;
+  z-index: 3;
+  padding: 118px 24px 48px !important;
+  max-width: 1120px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.seo-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #9CA9BA;
+  margin-bottom: 18px;
+}
+
+.seo-breadcrumb a {
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.seo-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.seo-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3.35rem);
+  font-weight: 900;
+  color: #F8FAFC;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  max-width: 900px;
+}
+
+.seo-hero-lead {
+  font-size: 1.06rem;
+  line-height: 1.7;
+  color: #C7D0DC;
+  max-width: 780px;
+  margin-bottom: 28px;
+}
+
+.seo-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.seo-section {
+  position: relative;
+  z-index: 3;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  box-sizing: border-box;
+}
+
+.seo-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.seo-three-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.seo-card {
+  background: linear-gradient(165deg, rgba(15, 22, 41, 0.94) 0%, rgba(8, 12, 24, 0.98) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 18px;
+  padding: 28px 24px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 14px 36px rgba(0, 0, 0, 0.48);
+}
+
+.seo-card h2,
+.seo-card h3 {
+  font-family: var(--font-heading);
+  color: #F8FAFC;
+  margin-bottom: 10px;
+}
+
+.seo-card p,
+.seo-card li {
+  color: #C7D0DC;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.seo-card ul {
+  padding-left: 18px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.seo-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.seo-faq-item {
+  background: linear-gradient(165deg, rgba(15, 22, 41, 0.94) 0%, rgba(8, 12, 24, 0.98) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.seo-faq-item h3 {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #F8FAFC;
+  margin-bottom: 8px;
+}
+
+.seo-faq-item p {
+  color: #C7D0DC;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Blog Article Layout */
+.blog-article-wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 112px 24px 64px;
+  position: relative;
+  z-index: 3;
+  box-sizing: border-box;
+}
+
+.blog-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #38bdf8;
+  margin-bottom: 22px;
+}
+
+.blog-prose {
+  background: linear-gradient(165deg, rgba(15, 22, 41, 0.94) 0%, rgba(8, 12, 24, 0.98) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 20px;
+  padding: 36px 34px;
+}
+
+.blog-prose h2 {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  color: #F8FAFC;
+  margin: 30px 0 12px;
+  line-height: 1.25;
+}
+
+.blog-prose h2:first-child {
+  margin-top: 0;
+}
+
+.blog-prose h3 {
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  color: #38bdf8;
+  margin: 22px 0 8px;
+}
+
+.blog-prose p {
+  color: #C7D0DC;
+  font-size: 1rem;
+  line-height: 1.78;
+  margin-bottom: 16px;
+}
+
+.blog-prose ul,
+.blog-prose ol {
+  color: #C7D0DC;
+  padding-left: 22px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.7;
+}
+
+.blog-prose a {
+  color: #38bdf8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 0.92rem;
+}
+
+.blog-prose th,
+.blog-prose td {
+  padding: 12px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  text-align: left;
+  color: #C7D0DC;
+}
+
+.blog-prose th {
+  background: rgba(56, 189, 248, 0.08);
+  color: #F8FAFC;
+  font-family: var(--font-heading);
+}
+
+@media (max-width: 768px) {
+  .seo-hero-section {
+    padding: 96px 16px 32px !important;
+  }
+
+  .seo-section {
+    padding: 28px 16px;
+  }
+
+  .seo-two-col,
+  .seo-three-col {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .blog-article-wrap {
+    padding: 92px 16px 44px;
+  }
+
+  .blog-prose {
+    padding: 24px 18px;
+  }
+}
+
 
 
 
