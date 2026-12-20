@@ -8542,6 +8542,130 @@ p,
   }
 }
 
+/* ==========================================================================
+   3D ANIMATED SOCIAL MEDIA ICONS (INSTAGRAM, FACEBOOK, TIKTOK)
+   ========================================================================== */
+.viper-social-3d-wrap {
+  margin-top: 16px;
+}
+
+.viper-social-3d-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #9CA9BA;
+  margin-bottom: 10px;
+}
+
+.viper-social-3d-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  perspective: 600px;
+}
+
+.social-3d-btn {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #F8FAFC;
+  text-decoration: none;
+  background: linear-gradient(150deg, rgba(24, 34, 62, 0.95) 0%, rgba(9, 14, 28, 0.98) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow:
+    0 6px 0 rgba(3, 6, 14, 0.85),
+    0 10px 22px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transform-style: preserve-3d;
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease, background 0.32s ease;
+}
+
+.social-3d-btn svg {
+  width: 21px;
+  height: 21px;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease;
+}
+
+/* Diagonal glossy glass sheen on hover */
+.social-3d-btn::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: -130%;
+  width: 65%;
+  height: 120%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-24deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.social-3d-btn:hover::before {
+  left: 160%;
+}
+
+.social-3d-btn:hover {
+  transform: translateY(-6px) rotateX(14deg) rotateY(-12deg) scale(1.08);
+}
+
+.social-3d-btn:hover svg {
+  transform: translateZ(10px) scale(1.1);
+}
+
+.social-3d-btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Instagram 3D Brand Glow */
+.social-3d-btn.social-insta:hover {
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 55%, #cc2366 78%, #bc1888 100%);
+  border-color: rgba(255, 160, 210, 0.75);
+  box-shadow:
+    0 7px 0 rgba(120, 18, 68, 0.85),
+    0 16px 32px rgba(220, 39, 67, 0.45),
+    0 0 22px rgba(240, 148, 51, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Facebook 3D Brand Glow */
+.social-3d-btn.social-fb:hover {
+  background: linear-gradient(135deg, #3b82f6 0%, #1877f2 60%, #0d47a1 100%);
+  border-color: rgba(147, 197, 253, 0.8);
+  box-shadow:
+    0 7px 0 rgba(11, 56, 128, 0.9),
+    0 16px 32px rgba(24, 119, 242, 0.48),
+    0 0 22px rgba(56, 189, 248, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* TikTok 3D Dual-Neon Glow */
+.social-3d-btn.social-tiktok:hover {
+  background: linear-gradient(135deg, #0b0f1c 0%, #151c30 100%);
+  border-color: #00f2ea;
+  box-shadow:
+    0 7px 0 rgba(4, 10, 22, 0.95),
+    -4px 12px 24px rgba(0, 242, 234, 0.38),
+    4px 12px 24px rgba(255, 0, 80, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.social-3d-btn.social-tiktok:hover svg {
+  filter: drop-shadow(-1.5px 0 0 #00f2ea) drop-shadow(1.5px 0 0 #ff0050);
+}
+
+
 
 
 
