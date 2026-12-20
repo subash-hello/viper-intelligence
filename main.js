@@ -1431,7 +1431,7 @@ let headGroup, armLeft, armRight, hoverRing1, hoverRing2, chestBadgeMat;
 let visorMaterial, currentEyeState = 'happy';
 let stickyViewportEl;
 
-let targetRobotRot = new THREE.Euler(0, 0, 0);
+let targetRobotRot = (typeof THREE !== 'undefined') ? new THREE.Euler(0, 0, 0) : { x: 0, y: 0, z: 0 };
 
 let isDraggingRobot = false;
 let previousPointerPos = { x: 0, y: 0 };
